@@ -1,7 +1,7 @@
 dofile('jpLib.lua')
 
 ----------- BP Setup ------------
-mainBP = "Brocade Backpack"
+mainBP = "Beach Backpack"
 suppliesBP = "Grey backpack"
 
 ----------- Supplies Setup -----------
@@ -70,6 +70,9 @@ function onLabel(label)
 			end
 			if (Self.CanCastSpell("exevo gran mas tera")) then
 				Self.Cast("exevo gran mas tera")
+			end
+			if (Self.CanCastSpell("exevo tera hur")) then
+				Self.Cast("exevo tera hur")
 			end
 			if (Self.CanCastSpell("exura vita")) then
 				Self.Cast("exura vita")

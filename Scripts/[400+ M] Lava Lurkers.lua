@@ -37,14 +37,14 @@ foodAmount = 100
 
 ----------- Summon Setup -----------
 flgSummon = true
-summonName = "Grovebeast"
-summonSpell = "utevo gran res dru"
+summonName = "Thundergiant"
+summonSpell = "utevo gran res ven"
 summonMana = 3000
 
 ------------ Targeting --------------
 targetCreatures = { "ravenous lava lurker" }
 flgAttackHighestHpCreature = true
-flgStopAttackSingleHighHpCreature = true
+flgStopAttackSingleHighHpCreature = false
 minHealthPercentToStopAtk = 40
 attackRange = 4
 

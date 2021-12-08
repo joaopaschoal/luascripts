@@ -1,3 +1,0 @@
-# LuaScripts
-
-My lua scripts
