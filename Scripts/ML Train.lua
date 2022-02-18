@@ -3,6 +3,7 @@ dofile('jpLib.lua')
 ----------- BP Setup ------------
 mainBP = "Beach Backpack"
 suppliesBP = "Grey backpack"
+extraBP = "Golden backpack"
 
 ----------- Supplies Setup -----------
 potions = {
@@ -38,7 +39,7 @@ function onLabel(label)
 		wait(1000)
 		Self.CloseContainers()
 		wait(1000)
-		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true})
+		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(extraBP), true})
 		wait(1000)
 		Walker.Start()
 	elseif (label == "SellPotions") then
