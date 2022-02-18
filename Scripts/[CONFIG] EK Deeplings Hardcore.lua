@@ -33,14 +33,14 @@ _goldBackpack = 'Golden Backpack' 			-- name of backpack for gold
 
 _useManaPotions = true 				-- buy mana potions
 _manaPotions = 'mana potion'		-- name or id
-_manaMaximum = 1600 				-- how many mana potions to buy
+_manaMaximum = 1800 				-- how many mana potions to buy
 _manaMinimum = 350					-- how many potions to leave the spawn
 
 
 _useHealthPotions = true					-- buy health potions
 _healthPotions = 'ultimate health potion' 	-- name or id >Necesarry to use UHP<
 _healthMinimum = 50							-- how many health potions to buy
-_healthMaximum = 200						-- how many potions to leave the spawn
+_healthMaximum = 100						-- how many potions to leave the spawn
 
 _screenLevel = false					-- Shoot screenshot upon level!
 
