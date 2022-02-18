@@ -29,7 +29,7 @@ function onLabel(label)
 	elseif(label == "checkLibrary") then
 		SolidScripts.CheckVariable(_library==true, "goLibrary", "noLibrary")
 	elseif(label == "checkCoral") then
-		SolidScripts.CheckVariable(_library==true, "goCoral", "noCoral")
+		SolidScripts.CheckVariable(_coral==true, "goCoral", "noCoral")
 	elseif(label == "checkCoralN") then
 		SolidScripts.CheckVariable(_coralNorth==true, "goCoralN", "noCoralN")
 	elseif(label == "checkBoxes") then
@@ -78,12 +78,12 @@ function onLabel(label)
 		SolidScripts.RepairSofts()
 	elseif(label == "Deposit") then
 		SolidScripts.ReachDepot()
-		Self.DepositItems({5895, 12}, {14044, 12}, {14041, 12}, {14013, 12}, {3029, 12}, {3032, 12}, {14010, 12}, {14012, 12}, {12730, 12}, {239, 12}, {14011, 12}, {14017, 12}, {3052, 12}, {9016, 12}, {238, 12})
+		Self.DepositItems({5895, 12}, {14044, 12}, {14041, 12}, {14013, 12}, {3029, 12}, {3032, 12}, {14010, 12}, {14012, 12}, {14009, 12}, {239, 12}, {14011, 12}, {14017, 12}, {3052, 12}, {9016, 12}, {238, 12})
 		Self.DepositItems({14142, 13}, {14247, 13}, {14040, 13}, {14248, 13}, {14042, 13}, {14043, 13}, {14250, 13}, {13987, 13}, {13990, 13}, {12683, 13}, {14009, 13}, {14008, 13})
 	elseif(label == "sellItems") then
 		SolidScripts.SellItems("Rock In A Hard Place", {14247, 14040, 14042, 14043, 14250, 13987, 13990}, "local equipment")
 		wait(500,900)
-		SolidScripts.SellItems("Rock In A Hard Place", {14044, 14041, 14009, 14013, 14008, 14010, 14012, 12730, 14011, 14017}, "creature products")
+		SolidScripts.SellItems("Rock In A Hard Place", {14044, 14041, 14009, 14013, 14008, 14010, 14012, 14009, 14011, 14017}, "creature products")
 	elseif(label == "GrayToVenore") then
 		SolidScripts.Travel("Scrutinon", {"hi", "travel", "venore"}, "b4GrayToVenore")
 	elseif(label == "VenoreToGray") then
@@ -114,6 +114,8 @@ function onLabel(label)
 			Self.SayToNpc({"hi", "deposit all", "yes", "transfer", tostring(transferAmount), "Cumpade Washingtom", "yes"}, 65)
 		end
 		Walker.Start()
+	elseif(label == "CheckTripped1") then
+		Walker.ConditionalGoto(Self.Position().z == 12, "NotTripped1")
 	end
 end
 
