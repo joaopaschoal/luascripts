@@ -9,17 +9,17 @@ suppliesBP = "Grey backpack"
 
 ----------- Supplies Setup -----------
 potions = {
-    { name = "great mana potion", min = 50, max = 300, cost = 120 }
+    { name = "ultimate mana potion", min = 50, max = 500, cost = 350 }
 }
 runes = {
-	{ name = "avalanche rune", min = 350, max = 2800, cost = 45 }
+	{ name = "avalanche rune", min = 350, max = 2200, cost = 45 }
 }
 
 ----------- Healer Setup -----------
 healthPotion = ""
-manaPotion = "great mana potion"
+manaPotion = "ultimate mana potion"
 flgKeepManaHigh = true
-minManaPercent = 70
+minManaPercent = 90
 flgCastSpellWhenManaFull = true
 spellWhenManaFull = "utani gran hur"
 
@@ -44,7 +44,7 @@ summonMana = 3000
 ------------ Targeting --------------
 targetCreatures = { "ravenous lava lurker" }
 flgAttackHighestHpCreature = true
-flgStopAttackSingleHighHpCreature = false
+flgStopAttackSingleHighHpCreature = true
 minHealthPercentToStopAtk = 40
 attackRange = 4
 
@@ -156,6 +156,22 @@ function onLabel(label)
 			Self.SayToNpc({"withdraw " .. moneyToWithdraw, "yes"}, 65)   
 		end  
 		wait(1000)
+		Walker.Start()
+		
+	elseif (label == "TicketNPC") then
+		print("Renew Ticket...")
+		Walker.Stop()
+		Self.SayToNpc({"hi", "ticket", "yes"}, 65)
+		Walker.Start()
+		
+	elseif (label == "TravelSvar") then
+		Walker.Stop()
+		travelToCity("Svargrond")
+		Walker.Start()
+		
+	elseif (label == "TravelKaz") then
+		Walker.Stop()
+		travelToCity("Kazordoon")
 		Walker.Start()
 		
 	-- Buy Potions
