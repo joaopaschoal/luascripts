@@ -14,7 +14,7 @@ _manaMaximum = 600 -- how many mana potions to buy
 _manaMinimum = 250 -- how many potions to leave the spawn
 
 _useHealthPotions = true	-- buy health potions
-_healthPotions = 'great health potion'	-- name or id
+_healthPotions = 'ultimate health potion'	-- name or id
 _healthMinimum = 20	-- how many health potions to buy
 _healthMaximum = 45	-- how many potions to leave the spawn
 

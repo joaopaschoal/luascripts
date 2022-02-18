@@ -2,10 +2,10 @@ dofile('jpLib.lua')
 
 ----------- BP Setup ------------
 mainBP = "Brocade Backpack"
+suppliesBP = "Gray backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
-suppliesBP = "Purple backpack"
 
 ----------- Supplies Setup -----------
 potions = {
