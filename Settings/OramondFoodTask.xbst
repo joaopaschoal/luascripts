@@ -1,7 +1,6 @@
 <panel name="Spell Shooter">
 	<control name="shooterList">
-		<item spell="exori" rune="3155" srange="2" type="2" reason="2" minhp="0" maxhp="100" mana="10" count="0" creature="monst" danger="0" targ="1" enabled="1"/>
-		<item spell="exori gran" rune="3155" srange="2" type="2" reason="2" minhp="0" maxhp="100" mana="10" count="1" creature="<empty>" danger="0" targ="1" enabled="1"/>
+		<item spell="spell words" rune="3202" srange="4" type="3" reason="2" minhp="0" maxhp="100" mana="10" count="1" creature="monster names" danger="0" targ="1" enabled="1"/>
 	</control>
 </panel>
 <panel name="Dynamic Lure">
@@ -11,12 +10,11 @@
 </panel>
 <panel name="Self Healer">
 	<control name="SpellList">
-		<item spell="exura ico" mana="0" vcomp="0" vsign="1" vrandom="0" vvalue="90" enabled="1"/>
+		<item spell="exura vita" mana="0" vcomp="0" vsign="1" vrandom="0" vvalue="70" enabled="1"/>
+		<item spell="utani gran hur" mana="0" vcomp="1" vsign="3" vrandom="0" vvalue="99" enabled="1"/>
 	</control>
 	<control name="ItemList">
-		<item id="23375" vcomp="0" vsign="1" vrandom="0" vvalue="40" enabled="1"/>
-		<item id="7643" vcomp="0" vsign="1" vrandom="0" vvalue="70" enabled="1"/>
-		<item id="268" vcomp="0" vsign="3" vrandom="0" vvalue="85" enabled="1"/>
+		<item id="23373" vcomp="0" vsign="3" vrandom="0" vvalue="70" enabled="1"/>
 	</control>
 </panel>
 <panel name="Support">
@@ -158,7 +156,7 @@
 	<control name="ParaCureMana" value="50"/>
 	<control name="ParaCureSpell" value="Utani Hur"/>
 	<control name="HasteCastMana" value="50"/>
-	<control name="HasteCastSpell" value="Utani Hur"/>
+	<control name="HasteCastSpell" value="Utani gran Hur"/>
 	<control name="HasteCastEnable" value="1"/>
 	<control name="InvisibleCastMana" value="50"/>
 	<control name="InvisibleCastEnable" value="0"/>

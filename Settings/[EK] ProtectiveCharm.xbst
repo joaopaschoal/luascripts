@@ -242,8 +242,7 @@
 </panel>
 <panel name="Looter">
 	<control name="LootList" mode="1" minimum="0" maximum="0" skinner="0" unlisted="1">
-		<item ID="11444" action="0" deposit="0"/>
-		<item ID="12548" action="1" deposit="0"/>
+		<item ID="11444" action="3" deposit="0"/>
 	</control>
 </panel>
 <panel name="Pathfinder">
@@ -279,6 +278,8 @@
 </panel>
 <panel name="Scripter">
 	<control name="RunningScriptList">
+		<script name="dropVials.lua"><![CDATA[d2hpbGUgKHRydWUpIGRvDQoJcG9zID0gU2VsZi5Qb3NpdGlvbigpDQoJU2VsZi5Ecm9wRmxhc2tzKHBvcy54LCBwb3MueSwgcG9zLnopDQoJd2FpdCAoNSAqIDYwICogMTAwMCkNCmVuZA==]]></script>
+		<script name="useCoins.lua"><![CDATA[ZnVuY3Rpb24gdXNlQ29pbnMoaWQpICANCiAgICBsb2NhbCBjb250ID0gQ29udGFpbmVyLkdldEZpcnN0KCkgIA0KDQogICAgd2hpbGUgKGNvbnQ6aXNPcGVuKCkpIGRvICANCiAgICAgICAgZm9yIHNwb3QgPSAwLCBjb250Okl0ZW1Db3VudCgpIGRvICANCiAgICAgICAgICAgIGxvY2FsIGl0ZW0gPSBjb250OkdldEl0ZW1EYXRhKHNwb3QpICANCiAgICAgICAgICAgIGlmIChpdGVtLmlkID09IGlkKSB0aGVuICANCiAgICAgICAgICAgICAgICBpZiAoaXRlbS5jb3VudCA9PSAxMDApIHRoZW4NCiAgICAgICAgICAgICAgICAgICAgY29udDpVc2VJdGVtKHNwb3QsIFRydWUpDQogICAgICAgICAgICAgICAgICAgIHNsZWVwKDEwMCkNCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIHRydWUNCiAgICAgICAgICAgICAgICBlbmQNCiAgICAgICAgICAgIGVuZCAgDQogICAgICAgIGVuZCAgDQoNCiAgICAgICAgY29udCA9IGNvbnQ6R2V0TmV4dCgpICANCiAgICBlbmQgIA0KICAgICANCiAgICByZXR1cm4gZmFsc2UgIA0KZW5kDQoNCndoaWxlICh0cnVlKSBkbyAgDQogICAgdXNlQ29pbnMoMzAzMSktLWdvbGQNCiAgICBzbGVlcCgxMDAwKQ0KICAgIHVzZUNvaW5zKDMwMzUpLS1wbGF0aW51bQ0KICAgIHNsZWVwKDEwMDApDQplbmQ=]]></script>
 	</control>
 </panel>
 <panel name="Advertising">

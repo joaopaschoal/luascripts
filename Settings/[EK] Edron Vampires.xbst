@@ -13,13 +13,14 @@
 </panel>
 <panel name="Self Healer">
 	<control name="SpellList">
-		<item spell="exura gran ico" mana="200" vcomp="0" vsign="1" vrandom="0" vvalue="25" enabled="1"/>
-		<item spell="exura ico" mana="40" vcomp="0" vsign="1" vrandom="0" vvalue="80" enabled="1"/>
-		<item spell="utura gran" mana="165" vcomp="0" vsign="1" vrandom="0" vvalue="85" enabled="1"/>
+		<item spell="exura gran ico" mana="200" vcomp="0" vsign="1" vrandom="0" vvalue="35" enabled="1"/>
+		<item spell="exura ico" mana="40" vcomp="0" vsign="1" vrandom="0" vvalue="85" enabled="1"/>
+		<item spell="utura gran" mana="165" vcomp="0" vsign="1" vrandom="0" vvalue="90" enabled="1"/>
 	</control>
 	<control name="ItemList">
+		<item id="23375" vcomp="0" vsign="1" vrandom="0" vvalue="40" enabled="1"/>
 		<item id="7643" vcomp="0" vsign="1" vrandom="0" vvalue="65" enabled="1"/>
-		<item id="268" vcomp="0" vsign="3" vrandom="0" vvalue="80" enabled="1"/>
+		<item id="268" vcomp="0" vsign="3" vrandom="0" vvalue="70" enabled="1"/>
 	</control>
 </panel>
 <panel name="Support">
@@ -216,28 +217,9 @@
 	<control name="LootList" mode="0" minimum="0" maximum="0" skinner="0" unlisted="1">
 		<item ID="3031" action="0" deposit="0"/>
 		<item ID="3035" action="0" deposit="0"/>
-		<item ID="3079" action="3" deposit="7"/>
 		<item ID="236" action="21" deposit="0"/>
-		<item ID="12306" action="3" deposit="2"/>
-		<item ID="5894" action="2" deposit="3"/>
-		<item ID="811" action="3" deposit="7"/>
-		<item ID="3567" action="3" deposit="6"/>
-		<item ID="3026" action="2" deposit="5"/>
-		<item ID="3028" action="2" deposit="5"/>
-		<item ID="3010" action="2" deposit="5"/>
-		<item ID="11449" action="2" deposit="3"/>
-		<item ID="3032" action="2" deposit="5"/>
-		<item ID="3033" action="2" deposit="5"/>
-		<item ID="3034" action="2" deposit="5"/>
-		<item ID="7386" action="3" deposit="6"/>
-		<item ID="9103" action="3" deposit="6"/>
-		<item ID="9685" action="2" deposit="2"/>
-		<item ID="3027" action="2" deposit="5"/>
+		<item ID="9685" action="3" deposit="2"/>
 		<item ID="268" action="21" deposit="0"/>
-		<item ID="8045" action="3" deposit="4"/>
-		<item ID="3039" action="2" deposit="0"/>
-		<item ID="3434" action="3" deposit="0"/>
-		<item ID="18927" action="2" deposit="0"/>
 	</control>
 </panel>
 <panel name="Pathfinder">
@@ -275,6 +257,7 @@
 	<control name="RunningScriptList">
 		<script name="useCoins.lua"><![CDATA[ZnVuY3Rpb24gdXNlQ29pbnMoaWQpICANCiAgICBsb2NhbCBjb250ID0gQ29udGFpbmVyLkdldEZpcnN0KCkgIA0KDQogICAgd2hpbGUgKGNvbnQ6aXNPcGVuKCkpIGRvICANCiAgICAgICAgZm9yIHNwb3QgPSAwLCBjb250Okl0ZW1Db3VudCgpIGRvICANCiAgICAgICAgICAgIGxvY2FsIGl0ZW0gPSBjb250OkdldEl0ZW1EYXRhKHNwb3QpICANCiAgICAgICAgICAgIGlmIChpdGVtLmlkID09IGlkKSB0aGVuICANCiAgICAgICAgICAgICAgICBpZiAoaXRlbS5jb3VudCA9PSAxMDApIHRoZW4NCiAgICAgICAgICAgICAgICAgICAgY29udDpVc2VJdGVtKHNwb3QsIFRydWUpDQogICAgICAgICAgICAgICAgICAgIHNsZWVwKDEwMCkNCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIHRydWUNCiAgICAgICAgICAgICAgICBlbmQNCiAgICAgICAgICAgIGVuZCAgDQogICAgICAgIGVuZCAgDQoNCiAgICAgICAgY29udCA9IGNvbnQ6R2V0TmV4dCgpICANCiAgICBlbmQgIA0KICAgICANCiAgICByZXR1cm4gZmFsc2UgIA0KZW5kDQoNCndoaWxlICh0cnVlKSBkbyAgDQogICAgdXNlQ29pbnMoMzAzMSktLWdvbGQNCiAgICBzbGVlcCgxMDAwKQ0KICAgIHVzZUNvaW5zKDMwMzUpLS1wbGF0aW51bQ0KICAgIHNsZWVwKDEwMDApDQplbmQ=]]></script>
 		<script name="dropVials.lua"><![CDATA[d2hpbGUgKHRydWUpIGRvDQoJcG9zID0gU2VsZi5Qb3NpdGlvbigpDQoJU2VsZi5Ecm9wRmxhc2tzKHBvcy54LCBwb3MueSwgcG9zLnopDQoJd2FpdCAoNSAqIDYwICogMTAwMCkNCmVuZA==]]></script>
+		<script name="[EK] Edron Vampires.lua"><![CDATA[ZG9maWxlKCdqcExpYi5sdWEnKQ0KDQotLS0tLS0tLS0tLSBCUCBTZXR1cCAtLS0tLS0tLS0tLS0NCm1haW5CUCA9ICJCcm9jYWRlIEJhY2twYWNrIg0Kc3VwcGxpZXNCUCA9ICJHcmF5IGJhY2twYWNrIg0Kc3RhY2tCUCA9ICJHcmVlbiBiYWNrcGFjayINCnJhcmVCUCA9ICJCbHVlIGJhY2twYWNrIg0KZ29sZEJQID0gIkdvbGRlbiBCYWNrcGFjayINCg0KLS0tLS0tLS0tLS0gU3VwcGxpZXMgU2V0dXAgLS0tLS0tLS0tLS0NCnBvdGlvbnMgPSB7DQogICAgeyBuYW1lID0gIm1hbmEgcG90aW9uIiwgbWluID0gMzAsIG1heCA9IDgwMCwgY29zdCA9IDUwIH0sDQoJeyBuYW1lID0gInVsdGltYXRlIGhlYWx0aCBwb3Rpb24iLCBtaW4gPSAxNSwgbWF4ID0gMzAwLCBjb3N0ID0gMzEwIH0NCn0NCnJ1bmVzID0gew0KfQ0KZm9vZCA9IHsNCgl7IG5hbWUgPSAiZmlzaCIsIG1pbiA9IDAsIG1heCA9IDAsIGNvc3QgPSA2IH0NCn0NCg0KDQotLS0tLS0tLS0tLSBTb2Z0IEJvb3RzIC0tLS0tLS0tLS0tDQpmbGdFcXVpcFNvZnRCb290cyA9IHRydWUNCm1hbmFUb1VwID0gOTANCm5vcm1hbEJvb3RzID0gIkNvYnJhIEJvb3RzIg0KDQoNCi0tLS0tLS0tLS0tIEV4dHJhIFNldHRpbmdzIC0tLS0tLS0tLS0tDQptaW5DYXAgPSAxMDANCm1pblN0YW1pbmEgPSAxNiAqIDYwDQpmbGdVc2VDb2lucyA9IHRydWUNCmZsZ0Ryb3BWaWFscyA9IHRydWUNCmZsZ09yZ2FuaXplU3VwcGxpZXMgPSB0cnVlDQoNCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQ0KDQoNClRhcmdldGluZy5TdGFydCgpDQpMb290ZXIuU3RhcnQoKQ0KDQpyZWdpc3RlckV2ZW50TGlzdGVuZXIoV0FMS0VSX1NFTEVDVExBQkVMLCAib25MYWJlbCIpDQpwcmludCgiTG9vdGVyOiBQbGFzbWEhIikNCg0Kd2FpdCgxMDAwKQ0KDQpmdW5jdGlvbiBvbkxhYmVsKGxhYmVsKQ0KCXByaW50KGxhYmVsKQ0KZW5kDQoNCmlmIChmbGdEcm9wVmlhbHMpIHRoZW4NCglNb2R1bGUuU3RhcnQoImRyb3BWaWFscyIpDQplbmQNCmlmIChmbGdLZWVwTWFuYUZ1bGwpIHRoZW4NCglNb2R1bGUuU3RhcnQoImtlZXBNYW5hRnVsbCIpDQplbmQNCmlmIChmbGdTdW1tb24pIHRoZW4NCglNb2R1bGUuU3RhcnQoInN1bW1vbiIpDQplbmQNCmlmIChmbGdFcXVpcFNvZnRCb290cykgdGhlbg0KCU1vZHVsZS5TdGFydCgiZXF1aXBTb2Z0Qm9vdHMiKQ0KZW5kDQppZiAoZmxnQXR0YWNrSGlnaGVzdEhwQ3JlYXR1cmUpIHRoZW4NCglNb2R1bGUuU3RhcnQoImF0dGFja0hpZ2hlc3RIcENyZWF0dXJlIikNCmVuZA0KaWYgKGZsZ1VzZUNvaW5zKSB0aGVuDQoJTW9kdWxlLlN0YXJ0KCJ1c2VDb2lucyIpDQplbmQNCmlmIChmbGdPcmdhbml6ZVN1cHBsaWVzKSB0aGVuDQoJTW9kdWxlLlN0YXJ0KCJvcmdhbml6ZVN1cHBsaWVzIikNCmVuZA==]]></script>
 	</control>
 </panel>
 <panel name="Advertising">
