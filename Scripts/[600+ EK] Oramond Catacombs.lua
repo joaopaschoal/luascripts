@@ -1,7 +1,7 @@
 dofile('jpLib.lua')
 
 ----------- BP Setup ------------
-mainBP = "Brocade Backpack"
+mainBP = "Backpack of Holding"
 suppliesBP = "Grey backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
@@ -9,8 +9,8 @@ goldBP = "Golden Backpack"
 
 ----------- Supplies Setup -----------
 potions = {
-    { name = "mana potion", min = 300, max = 2300, cost = 50 },
-	{ name = "ultimate health potion", min = 50, max = 600, cost = 310 }
+    { name = "mana potion", min = 300, max = 2200, cost = 50 },
+	{ name = "ultimate health potion", min = 50, max = 400, cost = 310 }
 }
 
 ----------- Healer Setup -----------
@@ -25,9 +25,9 @@ flgCastSpellWhenManaFull = false
 spellWhenManaFull = "utani hur"
 
 ----------- Soft Boots -----------
-flgEquipSoftBoots = false
+flgEquipSoftBoots = true
 manaToUp = 70
-normalBoots = "Boots Of Haste"
+normalBoots = "Cobra Boots"
 flgEquipRing = true
 ringToEquip = "Ring Of Healing"
 
@@ -67,7 +67,7 @@ weapon1 = "Cobra Axe"
 isWeapon1TwoHanded = false
 weapon2 = "Falcon Battleaxe"
 isWeapon2TwoHanded = true
-shield = "Falcon Shield"
+shield = "Falcon Escutcheon"
 
 ----------- Extra Settings -----------
 minCap = 200
@@ -277,42 +277,55 @@ function onLabel(label)
 		end
 		
 		
-	-- Walker Checks:
-	elseif (label == "ChkDoor1") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33548 or Self.Position().y ~= 31974, "Door1")
-	elseif (label == "ChkDoor2") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33550 or Self.Position().y ~= 31974, "Door1")
+	-- Walker Checks:	
+	elseif (label == "Door1") then
+		openDoor(NORTH)
+	elseif (label == "Door2") then
+		openDoor(SOUTH)
+		
+	elseif (label == "Door3") then
+		openDoor(WEST)
+	elseif (label == "Door4") then
+		openDoor(EAST)
 	
 	-- Last onLabel end:
 	end
 end
 
 function switchWeapons(module)
-	bp1 = Container(0)
-	demonCount = getMonsterCount({"Demon"}, 2)
-	grimReaperCount = getMonsterCount({"Grim Reaper"}, 2)
+	local bp1 = Container(0)
+	local demonCount = getMonsterCount({"Demon"}, 2)
+	local grimReaperCount = getMonsterCount({"Grim Reaper"}, 2)
+	local attempts = 0
 	if (grimReaperCount > demonCount) then
 		-- Equip Falcon Axe
-		while (Self.Weapon().id ~= Item.GetID(weapon2) and (isWeapon2TwoHanded or Self.Shield().id ~= shield)) do
+		while (Self.Weapon().id ~= Item.GetID(weapon2) and (isWeapon2TwoHanded or Self.Shield().id ~= shield) and attempts < 10) do
 			if (isWeapon2TwoHanded) then
 				Self.Dequip('shield', bp1)
+				module:Delay(100)
 			end
 			Self.Equip(weapon2, 'weapon')
 			if (not isWeapon2TwoHanded) then
 				Self.Equip(shield, 'shield')
+				module:Delay(100)
 			end
-			sleep(200)
+			sleep(500)
+			attempts = attempts + 1
 		end
 	else
 		-- Equip Cobra Axe
-		while (Self.Weapon().id ~= Item.GetID(weapon1) and (isWeapon1TwoHanded or Self.Shield().id ~= shield)) do
+		while (Self.Weapon().id ~= Item.GetID(weapon1) and (isWeapon1TwoHanded or Self.Shield().id ~= shield) and attempts < 10) do
 			if (isWeapon1TwoHanded) then
 				Self.Dequip('shield', bp1)
+				module:Delay(100)
 			end
 			Self.Equip(weapon1, 'weapon')
 			if (not isWeapon1TwoHanded) then
 				Self.Equip(shield, 'shield')
+				module:Delay(100)
 			end
+			module:Delay(200)
+			attempts = attempts + 1
 		end
 	end
     module:Delay(500)

@@ -1,7 +1,10 @@
 dofile('jpLib.lua')
 
+voc = detectVoc()
+print(voc)
+
 ----------- BP Setup ------------
-mainBP = "Brocade Backpack"
+mainBP = "Backpack of Holding"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
@@ -37,8 +40,8 @@ foodAmount = 100
 
 ----------- Summon Setup -----------
 flgSummon = true
-summonName = "Thundergiant"
-summonSpell = "utevo gran res ven"
+summonName = voc == "druid" and "Groovebeast" or "Thundergiant"
+summonSpell = voc == "druid" and "utevo gran res dru" or "utevo gran res ven"
 summonMana = 3000
 
 ------------ Targeting --------------
@@ -54,6 +57,8 @@ minStamina = 16 * 60
 flgUseCoins = true
 flgDropVials = true
 flgOrganizeSupplies = true
+
+flgGoOuterRing = true
 
 --------------------------------------
 --------------------------------------
@@ -73,6 +78,9 @@ function onLabel(label)
 	if (label == "CheckResupply") then
 		Walker.ConditionalGoto(isSuppliesBelowMax(), "Resupply", "GoHunt")
 		
+	elseif (label == "ChkGoOuterRing") then
+		Walker.ConditionalGoto(not flgGoOuterRing, "DontGoOuterRing")
+	
 	elseif (label == "EnteredSpawn") then
 		Targeting.Start()
 		Looter.Start()
@@ -195,39 +203,38 @@ function onLabel(label)
 		end
 		
 	-- Walker Checks:
-	elseif (label == "ChkDoor1") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33231 or Self.Position().y ~= 32411, "Door1")
-	elseif (label == "ChkDoor2") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33231 or Self.Position().y ~= 32405, "Door2")
-	elseif (label == "ChkDoor3") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33223 or Self.Position().y ~= 32398, "Door3")
-	elseif (label == "ChkDoor4") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33221 or Self.Position().y ~= 32393, "Door4")
-	elseif (label == "ChkDoor5") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33221 or Self.Position().y ~= 32395, "Door5")
-	elseif (label == "ChkDoor6") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33221 or Self.Position().y ~= 32401, "Door6")
-	elseif (label == "ChkDoor7") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33221 or Self.Position().y ~= 32399, "Door7")
-	elseif (label == "ChkDoor8") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33225 or Self.Position().y ~= 32398, "Door8")
-	elseif (label == "ChkDoor9") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33231 or Self.Position().y ~= 32407, "Door9")
-	elseif (label == "ChkDoor10") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33231 or Self.Position().y ~= 32413, "Door10")
+	elseif (label == "Door1") then
+		openDoor(NORTH)
+	elseif (label == "Door2") then
+		openDoor(NORTH)
+	elseif (label == "Door3") then
+		openDoor(WEST)
+	elseif (label == "Door4") then
+		openDoor(NORTH)
+	elseif (label == "Door5") then
+		openDoor(SOUTH)
+	elseif (label == "Door6") then
+		openDoor(SOUTH)
+	elseif (label == "Door7") then
+		openDoor(NORTH)
+	elseif (label == "Door8") then
+		openDoor(EAST)
+	elseif (label == "Door9") then
+		openDoor(SOUTH)
+	elseif (label == "Door10") then
+		openDoor(SOUTH)
+	elseif (label == "Door99") then
+		openDoor(SOUTH)
 	elseif (label == "ChkHole1") then
 		Walker.ConditionalGoto(Self.Position().z ~= 8, "Hole1")
-	elseif (label == "ChkDoor11") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33088 or Self.Position().y ~= 32388, "Door11")
-	elseif (label == "ChkDoor12") then
-		Walker.ConditionalGoto(Self.Position().x ~= 33088 or Self.Position().y ~= 32388, "Door12")
+	elseif (label == "Door11") then
+		openDoor(WEST)
+	elseif (label == "Door12") then
+		openDoor(EAST)
 	elseif (label == "ChkRope1") then
 		Walker.ConditionalGoto(Self.Position().z ~= 7, "Rope1")	
-		
-		
-		
-	
-	
+
+
 	-- Last onLabel end:
 	end
 end
