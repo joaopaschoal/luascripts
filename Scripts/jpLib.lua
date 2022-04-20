@@ -15,6 +15,27 @@ function getHPPercent()
 	return math.abs(Self.Health() / (Self.MaxHealth() * 0.01))
 end
 
+function openDoor(direction)
+	local doorPos = Self.Position()
+	local maxAttempts = 20
+	if (direction == NORTH) then
+		doorPos.y = doorPos.y - 1
+	elseif (direction == SOUTH) then
+		doorPos.y = doorPos.y + 1
+	elseif (direction == WEST) then
+		doorPos.x = doorPos.x - 1
+	elseif (direction == EAST) then
+		doorPos.x = doorPos.x + 1
+	end
+	local attempts = 0
+	while ((Self.Position().x ~= doorPos.x or Self.Position().y ~= doorPos.y) and attempts < maxAttempts) do
+		Self.UseDoor(doorPos.x, doorPos.y, doorPos.z)
+		sleep(200)
+		Self.Step(direction)
+		attempts = attempts + 1
+	end
+end
+
 function follow(name, durationMs)
 	durationMs = durationMs or nil
 	for i = CREATURES_LOW, CREATURES_HIGH do
@@ -43,14 +64,14 @@ function travelToCity(placeToTravel)
 end
 
 function splitStr(inputStr, separator)
-        if separator == nil then
-			separator = "%s"
-        end
-        local t = {}
-        for str in string.gmatch(inputStr, "([^"..separator.."]+)") do
-                table.insert(t, str)
-        end
-        return t
+	if separator == nil then
+		separator = "%s"
+	end
+	local t = {}
+	for str in string.gmatch(inputStr, "([^"..separator.."]+)") do
+			table.insert(t, str)
+	end
+	return t
 end
 
 -- Supplies Functions
@@ -68,6 +89,11 @@ function getAllSupplies()
 	end
 	if (food ~= nil) then
 		for _,v in ipairs(food) do 
+			table.insert(supplies, v)
+		end
+	end
+	if (ammo ~= nil) then
+		for _,v in ipairs(ammo) do 
 			table.insert(supplies, v)
 		end
 	end
@@ -181,6 +207,31 @@ function getMonsterCount(monsterList, range)
     return count
 end
 
+function detectVoc()
+	local startMana = Self.Mana()
+	Self.Cast("utani tempo hur")
+	wait(200)
+	if (Self.Mana() < startMana) then
+		return "knight"
+	end
+	Self.Cast("exana mort")
+	wait(200)
+	if (Self.Mana() < startMana) then
+		return "paladin"
+	end
+	Self.Cast("exana flam")
+	wait(200)
+	if (Self.Mana() < startMana) then
+		return "druid"
+	end
+	Self.Cast("utani gran hur")
+	wait(200)
+	if (Self.Mana() < startMana) then
+		return "sorcerer"
+	end
+	
+end
+
 -- Module Functions:
 function organizeSupplies(module)
 	local supplies = getAllSupplies()
@@ -188,7 +239,11 @@ function organizeSupplies(module)
 	for spot, item in bp1:iItems() do
 		for _,v in ipairs(supplies) do
 			if (Item.GetID(v["name"]) == item.id and not Item.isFood(item.id)) then
-				bp1:MoveItemToContainer(spot, Container.New(suppliesBP):Index())
+				local targetBp = suppliesBP
+				if v["bp"] then
+					targetBp = v["bp"]
+				end
+				bp1:MoveItemToContainer(spot, Container.New(targetBp):Index())
 				break
 			end
 		end
@@ -213,7 +268,7 @@ function keepManaHigh(module)
 		end
 		Walker.Start()
 	end
-	module:Delay(1000)
+	module:Delay(200)
 end
 
 function keepHPHigh(module)
@@ -228,7 +283,7 @@ function keepHPHigh(module)
 		end
 		Walker.Start()
 	end
-	module:Delay(1000)
+	module:Delay(200)
 end
 
 function useCoins(module)  
@@ -240,8 +295,8 @@ function useCoins(module)
             local item = cont:GetItemData(spot)
             if ((item.id == goldId or item.id == platinumId) and item.count == 100) then
 				cont:UseItem(spot, True)
+				module:Delay(200)
             end
-			module:Delay(200)
         end
         cont = cont:GetNext()
     end
@@ -274,14 +329,17 @@ end
 function dropVials(module)
 	pos = Self.Position()
 	Self.DropFlasks(pos.x, pos.y, pos.z)
-	module:Delay(5 * 60 * 1000)
+	module:Delay(2 * 60 * 1000)
 end
 
 function equipSoftBoots(module)
-    if (getManaPercent() <= manaToUp) and (Self.Feet().id ~= 3549) and (Self.ItemCount(6529) > 0 and Self.isInPz() == false) then
-        Self.Equip(6529, "feet")
+	local softBootsId = 6529
+	local softBootsWornId = 6530
+	local softBootsInUseId = 3549
+    if (getManaPercent() <= manaToUp) and (Self.Feet().id ~= softBootsInUseId) and (Self.ItemCount(softBootsId) > 0 and Self.isInPz() == false) then
+        Self.Equip(softBootsId, "feet")
         module:Delay(1000)
-    elseif (getManaPercent() >= manaToUp) or (Self.Feet().id == 6530) and (Self.Feet().id ~= Item.GetID(NormalBoots)) then
+    elseif (getManaPercent() >= manaToUp) or (Self.Feet().id == softBootsWornId) and (Self.Feet().id ~= Item.GetID(normalBoots)) then
         Self.Equip(Item.GetID(normalBoots), "feet")
         module:Delay(1000)
     end
@@ -290,8 +348,29 @@ function equipSoftBoots(module)
     end
 	module:Delay(500)
 end
+
+function equipMightRing(module)
+	-- global params: hpToEquipMightRing, hpToDequipMightRing, bpToDequip
+	hpToEquipMightRing = hpToEquipMightRing or 30
+	hpToDequipMightRing = hpToDequipMightRing or 75
+	bpToDequip = bpToDequip or mainBP
+	local mightRingId = 3048
+	
+	Self.Equip(mightRingId, "ring")
+	
+    if (getHPPercent() <= hpToEquipMightRing and Self.Ring().id ~= mightRingId and Self.ItemCount(mightRingId) > 0 and not Self.isInPz()) then
+        Self.Equip(mightRingId, "ring")
+		useRingEndTime = os.time() + 10
+        module:Delay(1000)
+    elseif ((getHPPercent() >= hpToDequipMightRing and Self.Ring().id == mightRingId and (useRingEndTime == nil or os.time() > useRingEndTime)) or Self.isInPz()) then
+        Self.Dequip('ring', Container.New(bpToDequip))
+        module:Delay(1000)
+    end
+	module:Delay(500)
+end
  
 function attackHighestHpCreature(module)
+	-- global params: attackRange, targetCreatures
 	attackRange = attackRange or 4
 	local highestHpCreature = nil
 	for _,c in Creature.iMonsters(attackRange) do
@@ -307,11 +386,36 @@ function attackHighestHpCreature(module)
 	module:Delay(800)
 end
 
+function attackClosestCreature(module)
+	-- global params: targetCreatures
+	local closestCreature = nil
+	for _,c in Creature.iMonsters() do
+		if c:isAlive() and c:isOnScreen() and findStrInList(targetCreatures, c:Name()) then
+			if not closestCreature or c:DistanceFromSelf() < closestCreature:DistanceFromSelf() then
+				closestCreature = c
+			end
+		end
+	end
+	if closestCreature and not closestCreature:isTarget() then
+		closestCreature:Attack()
+	end
+	module:Delay(800)
+end
+
 function castUtitoTempo(module)
+	-- global params: targetCreatures, utitoMinCreatures
 	local monsterCount = getMonsterCount(targetCreatures, 1)
 	if (monsterCount >= utitoMinCreatures and Self.CanCastSpell("utito tempo") and (not utitoEndTime or os.time() > utitoEndTime)) then
 		Self.Cast("utito tempo")
 		utitoEndTime = os.time() + 10
+	end
+	module:Delay(800)
+end
+
+function castUturaMasSio(module)
+	if (Self.CanCastSpell("utura mas sio") and (not uturaEndTime or os.time() > uturaEndTime)) then
+		Self.Cast("utura mas sio")
+		uturaEndTime = os.time() + 120
 	end
 	module:Delay(800)
 end
@@ -331,6 +435,22 @@ function stopAttackSingleHighHpCreature(module)
 	module:Delay(800)
 end
 
+function makeDiamondArrows(module)
+	local diamondArrowId = 25757
+	if Self.Ammo().id == 0 then
+		if Self.ItemCount(diamondArrowId) > 0 then
+			Self.Equip(diamondArrowId, "ammo", 100)
+		else
+			Self.Equip(Item.GetID(defaultArrow), "ammo", 10)
+		end
+	elseif Self.CanCastSpell("exevo gran con hur") and Self.ItemCount(Item.GetID(diamondArrowId)) < maxArrowAmount then
+		Self.Say("exevo gran con hur")
+	elseif Self.Ammo().id == Item.GetID(defaultArrow) and Self.ItemCount(diamondArrowId) > 0 then
+		Self.Equip(diamondArrowId, "ammo", 100)
+	end
+	module:Delay(1000)
+end
+
 function castSpellWhenManaFull(module)
 	if (getManaPercent() > 99) then
 		Self.Cast(spellWhenManaFull)
@@ -345,6 +465,7 @@ function equipRing(module)
 		if (item.id == Item.GetID(ringToEquip)) then
 			if (Self.Ring().id == 0) then
 				bp1:MoveItemToEquipment(spot, "ring")
+				module:Delay(500)
 			else
 				bp1HasRing = true
 			end
@@ -361,6 +482,40 @@ function equipRing(module)
 					elseif (not bp1HasRing) then
 						c:MoveItemToContainer(s, bp1)
 					end
+					module:Delay(500)
+				end
+				
+			end
+		end
+	end
+    module:Delay(500)
+end
+
+function equipAmulet(module)
+	bp1 = Container(0)
+	bp1HasAmulet = false
+    for spot, item in bp1:iItems() do
+		if (item.id == Item.GetID(amuletToEquip)) then
+			if (Self.Amulet().id == 0) then
+				bp1:MoveItemToEquipment(spot, "amulet")
+				module:Delay(500)
+			else
+				bp1HasAmulet = true
+			end
+		end
+	end
+
+    for i = 0, #Container.GetIndexes() - 1 do
+		local c = Container.GetFromIndex(i)
+		if c:isOpen() and (c:Name():find("The") or c:Name():find("Demonic") or c:Name():find("Dead") or c:Name():find("Slain") or c:Name():find("Dissolved") or c:Name():find("Remains") or c:Name():find("Elemental")) then
+			for s = 0, c:ItemCount() - 1 do
+				if (Item.GetID(amuletToEquip) == c:GetItemData(s).id) then
+					if (Self.Amulet().id == 0) then
+						c:MoveItemToEquipment(s, "amulet")
+					elseif (not bp1HasAmulet) then
+						c:MoveItemToContainer(s, bp1)
+					end
+					module:Delay(500)
 				end
 				
 			end
@@ -370,14 +525,19 @@ function equipRing(module)
 end
 
 Module.New("attackHighestHpCreature", attackHighestHpCreature, false)
+Module.New("attackClosestCreature", attackClosestCreature, false)
 Module.New("stopAttackSingleHighHpCreature", stopAttackSingleHighHpCreature, false)
+Module.New("makeDiamondArrows", makeDiamondArrows, false)
 Module.New("equipSoftBoots", equipSoftBoots, false)
+Module.New("equipMightRing", equipMightRing, false)
 Module.New("equipRing", equipRing, false)
+Module.New("equipAmulet", equipAmulet, false)
 Module.New("useCoins", useCoins, false)
 Module.New("dropVials", dropVials, false)
 Module.New("keepManaHigh", keepManaHigh, false)
 Module.New("keepHPHigh", keepHPHigh, false)
 Module.New("castSpellWhenManaFull", castSpellWhenManaFull, false)
 Module.New("castUtitoTempo", castUtitoTempo, false)
+Module.New("castUturaMasSio", castUturaMasSio, false)
 Module.New("summon", summon, false)
 Module.New("organizeSupplies", organizeSupplies, false)
