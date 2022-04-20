@@ -44,15 +44,15 @@
 	<control name="XRayEnable" value="0"/>
 	<control name="ShowLookIDs" value="0"/>
 	<control name="ShowManaBar" value="0"/>
-	<control name="ShowBPInfo" value="0"/>
+	<control name="ShowBPInfo" value="1"/>
 	<control name="EnableAdvancedInfo" value="0"/>
 </panel>
 <panel name="Visuals">
-	<control name="LightEnable" value="0"/>
+	<control name="LightEnable" value="1"/>
 	<control name="XRayEnable" value="0"/>
-	<control name="ShowLookIDs" value="0"/>
+	<control name="ShowLookIDs" value="1"/>
 	<control name="ShowManaBar" value="0"/>
-	<control name="ShowBPInfo" value="0"/>
+	<control name="ShowBPInfo" value="1"/>
 	<control name="EnableSmallBPs" value="0"/>
 	<control name="EnableAdvancedInfo" value="0"/>
 	<control name="ShowCleanWalls" value="0"/>
@@ -175,14 +175,15 @@
 </panel>
 <panel name="Walker">
 	<control name="WaypointList">
-		<item text="Backpacks:" tag="255"/>
+		<item text="Start|Depot:" tag="255"/>
+		<item text="Stand (33632, 31895, 7)" tag="1"/>
 		<item text="Reach Depot" tag="253"/>
+		<item text="Backpacks:" tag="255"/>
 		<item text="Withdraw:" tag="255"/>
 		<item text="Stand (33628, 31895, 7)" tag="1"/>
 		<item text="Node (33630, 31898, 6)" tag="0"/>
 		<item text="Node (33633, 31892, 6)" tag="0"/>
 		<item text="Stand (33633, 31883, 6)" tag="1"/>
-		<item text="!cdataread" tag="254"><![CDATA[Self.SayToNpc({ "hi", "trade"}, 65)]]></item>
 		<item text="SellItems:" tag="255"/>
 		<item text="Node (33633, 31892, 6)" tag="0"/>
 		<item text="Node (33630, 31898, 6)" tag="0"/>
@@ -230,7 +231,7 @@
 </panel>
 <panel name="Scripter">
 	<control name="RunningScriptList">
-		<script name="SellLoot_Flint.lua"><![CDATA[bG9jYWwgZGVwb3RCb3ggPSAxMQ0KbG9jYWwgYmFja3BhY2tUYXJnZXQgPSAxDQpsb2NhbCBpdGVtc1RvU2VsbCA9IHsxMDM4N30NCmxvY2FsIGFtb3VudFRvV2l0aGRyYXcgPSAxOQ0KbG9jYWwgc2VsbEJhY2twYWNrID0gIkJsdWUgQmFja1BhY2siDQoNCnJlZ2lzdGVyRXZlbnRMaXN0ZW5lcihXQUxLRVJfU0VMRUNUTEFCRUwsICJvbldhbGtlclNlbGVjdExhYmVsIikNCiANCndhaXQoMTAwMCkNCiAgICAgICANCmZ1bmN0aW9uIG9uV2Fsa2VyU2VsZWN0TGFiZWwobGFiZWxOYW1lKSANCg0KLS0gQ2hlY2sgYmVmb3JlIGh1bnQNCglpZiAobGFiZWxOYW1lID09ICJTZWxsSXRlbXMiKSB0aGVuDQoJCXNsZWVwKDUwMCkNCgkJZm9yIGtleSwgaXRlbVRvU2VsbCBpbiBwYWlycyhpdGVtc1RvU2VsbCkgZG8gDQoJCQlzaG9wU2VsbEFsbEl0ZW1zRml4ZWQoaXRlbVRvU2VsbCkNCgkJCXNsZWVwKDUwMCkNCgkJZW5kDQoJCQkNCgkJCQkJCQkNCgktLSBDaGVjayB3aGlsZSBodW50aW5nDQoJZWxzZWlmIChsYWJlbE5hbWUgPT0gIldpdGhkcmF3IikgdGhlbg0KCQlmb3Iga2V5LCBpdGVtVG9TZWxsIGluIHBhaXJzKGl0ZW1zVG9TZWxsKSBkbyANCgkJCVNlbGYuV2l0aGRyYXdJdGVtcyhkZXBvdEJveCwge2l0ZW1Ub1NlbGwsIGJhY2twYWNrVGFyZ2V0LCBhbW91bnRUb1dpdGhkcmF3fSkNCgkJCXNsZWVwKDUwMCkNCgkJZW5kDQoJCQ0KCWVsc2VpZiAobGFiZWxOYW1lID09ICJCYWNrcGFja3MiKSB0aGVuDQoJCVdhbGtlci5TdG9wKCkNCgkJd2FpdCgxMDAwKQ0KCQlTZWxmLkNsb3NlQ29udGFpbmVycygpDQoJCXdhaXQoMTAwMCkNCgkJU2VsZi5PcGVuTWFpbkJhY2twYWNrKHRydWUpOk9wZW5DaGlsZHJlbih7SXRlbS5HZXRJRChzZWxsQmFja3BhY2spLCB0cnVlfSkNCgkJd2FpdCgxMDAwKQ0KCQlXYWxrZXIuU3RhcnQoKQ0KCWVuZA0KZW5kDQoJCQkJCQkJDQoJCQkJCQkJDQoJCQkJCQkJDQoJCQkJCQkJDQoJCQkJCQkJDQoJCQkJCQkJDQoNCg0KZnVuY3Rpb24gc2hvcFNlbGxBbGxJdGVtc0ZpeGVkKGl0ZW0pDQogICAgbG9jYWwgY291bnQgPSBjb3VudEluRXF1aXBtZW50KGl0ZW0pDQogICAgd2hpbGUgU2VsZi5TaG9wR2V0SXRlbVNhbGVDb3VudChpdGVtKSAtIGNvdW50ID4gMCBkbw0KICAgICAgICBTZWxmLlNob3BTZWxsSXRlbShpdGVtLCBTZWxmLlNob3BHZXRJdGVtU2FsZUNvdW50KGl0ZW0pIC0gY291bnQpDQogICAgZW5kDQogICAgcmV0dXJuIDEsIDANCmVuZA0KDQpmdW5jdGlvbiBjb3VudEluRXF1aXBtZW50KGl0ZW0pDQogICAgbG9jYWwgY291bnQgPSAwDQogDQogICAgbG9jYWwgaWQgPSBJdGVtLkdldEl0ZW1JREZyb21EdWFsSW5wdXQoaXRlbSkNCiAgICBsb2NhbCBzbG90cyA9IHtTZWxmLkhlYWQsIFNlbGYuQXJtb3IsIFNlbGYuTGVncywgU2VsZi5GZWV0LCBTZWxmLkFtdWxldCwgU2VsZi5XZWFwb24sIFNlbGYuUmluZywgU2VsZi5TaGllbGQsIFNlbGYuQW1tb30NCiAgICBmb3IgaSA9IDEsICNzbG90cyBkbw0KICAgICAgICBsb2NhbCBzbG90ID0gc2xvdHNbaV0oKQ0KICAgICAgICBpZiAoc2xvdC5pZCA9PSBpZCkgdGhlbg0KICAgICAgICAgICAgY291bnQgPSBjb3VudCArIG1hdGgubWF4KHNsb3QuY291bnQsIDEpDQogICAgICAgIGVuZA0KICAgIGVuZA0KIA0KICAgIHJldHVybiBjb3VudA0KZW5k]]></script>
+		<script name="SellLoot_Flint.lua"><![CDATA[ZG9maWxlKCdqcExpYi5sdWEnKQ0KDQpsb2NhbCBiYWNrcGFja3MgPSB7DQoJIkpld2VsbGVkIEJhY2twYWNrIiwNCgkiTWlub3RhdXIgQmFja3BhY2siLA0KCSJGdXIgQmFja3BhY2siLA0KCSJHbG9vdGggQmFja3BhY2siLA0KCSJFeHBlZGl0aW9uIEJhY2twYWNrIiwgDQoJIkdyYXkgQmFja3BhY2siLCANCgkiR29sZGVuIEJhY2twYWNrIiwNCgkiQmVhY2ggQmFja3BhY2siLA0KCSJZZWxsb3cgQmFja3BhY2siLA0KCSJQdXJwbGUgQmFja3BhY2siLA0KCSJCcm9jYWRlIEJhY2twYWNrIiwgDQoJIkJsdWUgQmFja3BhY2siLA0KCSJEZWVwbGluZyBCYWNrcGFjayIsDQoJIkdyZWVuIEJhY2twYWNrIiwNCgkiT3JhbmdlIEJhY2twYWNrIiwNCgkiUmVkIEJhY2twYWNrIg0KfQ0KbG9jYWwgc2VsbEJhY2twYWNrID0gIkNyb3duIEJhY2tQYWNrIg0KbG9jYWwgZGVwb3RCb3ggPSAxMg0KbG9jYWwgaXRlbXNUb1NlbGwgPSB7Ik1ldGFsIEJhdCIsICJBbGxveSBMZWdzIn0NCmxvY2FsIG1pbkNhcCA9IDIwMA0KDQpyZWdpc3RlckV2ZW50TGlzdGVuZXIoV0FMS0VSX1NFTEVDVExBQkVMLCAib25XYWxrZXJTZWxlY3RMYWJlbCIpDQpwcmludCgiU2VsbCBMb290IEZsaW50ISIpDQogDQp3YWl0KDEwMDApDQogICAgICAgDQpmdW5jdGlvbiBvbldhbGtlclNlbGVjdExhYmVsKGxhYmVsKQ0KCQ0KCWlmIChsYWJlbCA9PSAiQmFja3BhY2tzIikgdGhlbg0KCQlTZWxmLkNsb3NlQ29udGFpbmVycygpDQoJCXdhaXQoMTAwMCkNCgkJbWFpbkJQID0gU2VsZi5PcGVuTWFpbkJhY2twYWNrKHRydWUpDQoJCWZvciBfLCBicCBpbiBwYWlycyhiYWNrcGFja3MpIGRvDQoJCQltYWluQlA6T3BlbkNoaWxkcmVuKGJwKQ0KCQkJQ29udGFpbmVyLkdldExhc3QoKTpNaW5pbWl6ZSgpDQoJCQl3YWl0KDIwMCkNCgkJZW5kDQoJCXdhaXQoMTAwMCkNCgllbHNlaWYgKGxhYmVsID09ICJTZWxsSXRlbXMiKSB0aGVuDQoJCXNlbGxMb290KGl0ZW1zVG9TZWxsKQ0KCWVsc2VpZiAobGFiZWwgPT0gIldpdGhkcmF3IikgdGhlbg0KCQlkcENvbnRhaW5lciA9IFNlbGYuT3BlbkRlcG90KCkNCgkJd2FpdCgyMDApDQoJCWRwQ29udGFpbmVyOlVzZUl0ZW0oZGVwb3RCb3gsIHRydWUpDQoJCWRwQ29udGFpbmVyOk1pbmltaXplKCkNCgkJd2FpdCgxMDAwKQ0KCQlmb3IgXywgYnAgaW4gcGFpcnMoYmFja3BhY2tzKSBkbw0KCQkJYnBDb250YWluZXIgPSBDb250YWluZXIuTmV3KGJwKQ0KCQkJd2hpbGUgKGJwQ29udGFpbmVyOmlzT3BlbigpIGFuZCBicENvbnRhaW5lcjpJbmRleCgpID49IDAgYW5kIG5vdCBicENvbnRhaW5lcjppc0Z1bGwoKSBhbmQgbm90IGRwQ29udGFpbmVyOmlzRW1wdHkoKSBhbmQgU2VsZi5DYXAoKSA+IG1pbkNhcCkgZG8NCgkJCQlwcmludCgnQlAgJy4uYnBDb250YWluZXI6TmFtZSgpLi4nIChJbmRleDogJy4uYnBDb250YWluZXI6SW5kZXgoKS4uJykgJy4uKGJwQ29udGFpbmVyOkl0ZW1DYXBhY2l0eSgpIC0gYnBDb250YWluZXI6RW1wdHlTbG90cygpICsgMSkgLi4nLycuLmJwQ29udGFpbmVyOkl0ZW1DYXBhY2l0eSgpKQ0KCQkJCWRwQ29udGFpbmVyOk1vdmVJdGVtVG9Db250YWluZXIoMCwgYnBDb250YWluZXI6SW5kZXgoKSkNCgkJCQl3YWl0KDUwMCkNCgkJCWVuZA0KCQllbmQNCgllbmQNCmVuZA0KDQoNCk1vZHVsZS5TdGFydCgidXNlQ29pbnMiKQ==]]></script>
 	</control>
 </panel>
 <panel name="Advertising">

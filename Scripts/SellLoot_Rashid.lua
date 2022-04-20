@@ -21,9 +21,8 @@ local backpacks = {
 local sellBackpack = "Crown BackPack"
 local depotBox = 6
 local itemsToSell = {
-	--"Shockwave Amulet"
 	"Gold Ring", "Demon Shield", "Mastermind Shield", "Demonrage Sword", "Golden Legs", "Magic Plate Armor", "Skullcracker Armor",
-	"Nightmare Blade", "Glacier Kilt", "Skullcracker Armor"
+	"Nightmare Blade", "Glacier Kilt", "Skullcracker Armor", "Shockwave Amulet", "Crystal Crossbow", "Magma Coat", "Lightning Legs"
 }
 local minCap = 400
 

@@ -5,18 +5,7 @@ local backpacks = {
 	"Minotaur Backpack",
 	"Fur Backpack",
 	"Glooth Backpack",
-	"Expedition Backpack", 
-	"Gray Backpack", 
-	"Golden Backpack",
-	"Beach Backpack",
-	"Yellow Backpack",
-	"Purple Backpack",
-	"Brocade Backpack", 
-	"Blue Backpack",
-	"Deepling Backpack",
-	"Green Backpack",
-	"Orange Backpack",
-	"Red Backpack"
+	"Expedition Backpack"
 }
 local sellBackpack = "Crown BackPack"
 local depotBox = 11

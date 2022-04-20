@@ -188,7 +188,6 @@
 		<item text="Stand (33109, 32525, 2)" tag="1"/>
 		<item text="Stand (33107, 32527, 3)" tag="1"/>
 		<item text="Stand (33110, 32529, 4)" tag="1"/>
-		<item text="Walker.Goto('Start|Depot')" tag="254"/>
 	</control>
 </panel>
 <panel name="Walker Options">

@@ -219,15 +219,23 @@
 		<item text="Walker.Goto('InDepot')" tag="254"/>
 		<item text="GoEdron:" tag="255"/>
 		<item text="TravelEdron:" tag="255"/>
+		<item text="Stand (33175, 31775, 6)" tag="1"/>
+		<item text="Node (33203, 31803, 7)" tag="0"/>
+		<item text="Stand (33169, 31812, 7)" tag="1"/>
+		<item text="Stand (33170, 31802, 8)" tag="1"/>
 		<item text="InDepot:" tag="255"/>
 		<item text="Reach Depot" tag="253"/>
 		<item text="Backpacks:" tag="255"/>
 		<item text="Withdraw:" tag="255"/>
 		<item text="ReachRashid:" tag="255"/>
-		<item text="GoCarlinDPGarden:" tag="255"/>
-		<item text="Stand (32327, 31782, 6)" tag="1"/>
+		<item text="GoEdronTavern:" tag="255"/>
+		<item text="Stand (33169, 31812, 8)" tag="1"/>
+		<item text="Stand (33169, 31820, 7)" tag="1"/>
+		<item text="Stand (33170, 31811, 6)" tag="1"/>
 		<item text="SellItems:" tag="255"/>
-		<item text="Stand (32327, 31782, 6)" tag="1"/>
+		<item text="Stand (33169, 31820, 6)" tag="1"/>
+		<item text="Stand (33169, 31812, 7)" tag="1"/>
+		<item text="Stand (33170, 31802, 8)" tag="1"/>
 		<item text="Walker.Goto('InDepot')" tag="254"/>
 		<item text="GoSvargrondTavern:" tag="255"/>
 		<item text="Node (32224, 31150, 7)" tag="0"/>
