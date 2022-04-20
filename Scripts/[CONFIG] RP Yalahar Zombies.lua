@@ -1,20 +1,22 @@
 --						[[ SETTINGS ]]
 --					[[ www.Solid-Scripts.com ]]
 
-_mainBackpack = 'Orange Backpack' -- name of main backpack
-_stackBackpack = 'Purple Backpack' -- name of backpack for stackable items
-_rareBackpack = 'Brocade Backpack' --name of backpack for non-stackable items
+_mainBackpack = 'Jewelled Backpack' -- name of main backpack
+_suppliesBackpack = 'Grey Backpack' -- name of backpack for supplies items
+_stackBackpack = 'Green Backpack' -- name of backpack for stackable items
+_rareBackpack = 'Blue Backpack' --name of backpack for non-stackable items
 _goldBackpack = 'Golden Backpack' -- name of backpack for gold
+_arrowsBackpack = 'Red Backpack' -- name of backpack for arrows
 
 _useManaPotions = true -- buy mana potions
 _manaPotions = 'strong mana potion' -- name or id
-_manaMaximum = 200 -- how many mana potions to buy
-_manaMinimum = 50 -- how many potions to leave the spawn
+_manaMaximum = 300 -- how many mana potions to buy
+_manaMinimum = 40 -- how many potions to leave the spawn
 
 _useAmmunition = true -- buy ammunition
-_ammo = 'royal spear' -- name or id
-_ammoMaximum = 1 -- how many ammunition to buy
-_ammoMinimum = 0 -- how many ammunition to leave the spawn
+_ammo = 'crystalline arrow' -- name or id
+_ammoMaximum = 1000 -- how many ammunition to buy
+_ammoMinimum = 300 -- how many ammunition to leave the spawn
 
 _withdrawFood = false -- withdraw brown mushrooms
 
