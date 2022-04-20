@@ -1,4 +1,4 @@
-local player = "Sheila Carvalho"
+local player = "Lord Aipim"
 Module.New("AutoFollow", function(module)
 	for i = CREATURES_LOW, CREATURES_HIGH do
 		local creature = Creature.GetFromIndex(i)
