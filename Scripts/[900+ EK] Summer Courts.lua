@@ -35,7 +35,8 @@ flgEquipRing = true
 ringToEquip = "Ring Of Healing"
 
 flgEquipMightRing = true
-hpToEquipMightRing = 30
+triggerEquipMightRing = "lowhp"
+hpToEquipMightRing = 20
 hpToDequipMightRing = 80
 bpToDequip = mightRingBP
 

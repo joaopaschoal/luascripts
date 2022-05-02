@@ -6,6 +6,7 @@ suppliesBP = "Grey backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
+mightRingBP = "Yellow Backpack"
 ammoBP = "Red Backpack"
 
 ----------- Supplies Setup -----------
@@ -31,8 +32,16 @@ spellWhenManaFull = "utani hur"
 flgEquipSoftBoots = true
 manaToUp = 80
 normalBoots = "Dragon Scale Boots"
+
+----------- Rings and Amulets -----------
 flgEquipRing = true
 ringToEquip = "Ring Of Blue Plasma"
+
+flgEquipMightRing = true
+triggerEquipMightRing = "trapped"
+creaturesToEquipMightRing = 5
+creaturesToDequipMightRing = 3
+bpToDequip = mightRingBP
 
 ----------- Food Setup -----------
 flgWithdrawFood = true
@@ -109,6 +118,9 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Start("equipSoftBoots")
 		end
+		if (flgEquipMightRing) then
+			Module.Start("equipMightRing")
+		end
 		if (flgEquipRing) then
 			Module.Start("equipRing")
 		end
@@ -143,6 +155,9 @@ function onLabel(label)
 		end
 		if (flgEquipSoftBoots) then
 			Module.Stop("equipSoftBoots")
+		end
+		if (flgEquipMightRing) then
+			Module.Stop("equipMightRing")
 		end
 		if (flgEquipRing) then
 			Module.Stop("equipRing")
@@ -185,7 +200,7 @@ function onLabel(label)
 		wait(1000)
 		Self.CloseContainers()
 		wait(1000)
-		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(ammoBP), true})
+		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(mightRingBP), true}, {Item.GetID(ammoBP), true})
 		wait(1000)
 		Walker.Start()
 	
@@ -247,6 +262,17 @@ function onLabel(label)
 		print("Withdrawing small emeralds...")
 		if (Self.ItemCount(smallEmeraldID) == 0) then
 			Self.WithdrawItems(smallEmeraldBox, {smallEmeraldID, stackBP, 1})
+		end
+		Walker.Start()
+		
+	elseif (label == "WithdrawMightRings") then
+		Walker.Stop()
+		local ringsAmout = 20
+		local mightRingID = Item.GetID("might ring")
+		local mightRingBox = 8
+		print("Withdrawing might rings...")
+		if (Self.ItemCount(mightRingBP) < ringsAmout) then
+			Self.WithdrawItems(mightRingBox, {mightRingID, mightRingBP, (ringsAmout - Self.ItemCount(mightRingID))})
 		end
 		Walker.Start()
 		
