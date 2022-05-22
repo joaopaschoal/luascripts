@@ -21,8 +21,24 @@ local backpacks = {
 local sellBackpack = "Crown BackPack"
 local depotBox = 6
 local itemsToSell = {
-	"Gold Ring", "Demon Shield", "Mastermind Shield", "Demonrage Sword", "Golden Legs", "Magic Plate Armor", "Skullcracker Armor",
-	"Nightmare Blade", "Glacier Kilt", "Skullcracker Armor", "Shockwave Amulet", "Crystal Crossbow", "Magma Coat", "Lightning Legs"
+	"Albino Plate","Buckle","Crystalline Armor","Divine Plate","Dragon Scale Mail","Dwarven Armor","Flower Dress","Glacier Robe","Golden Armor",
+	"Goo Shell","Hibiscus Dress","Lavos Armor","Leopard Armor","Lightning Robe","Magic Plate Armor","Magma Coat","Mammoth Fur Cape","Paladin Armor",
+	"Pirate Shirt","Skullcracker Armor","Swamplair Armor","Terra Mantle","Coconut Shoes","Crocodile Boots","Fur Boots","Glacier Shoes",
+	"Lightning Boots","Magma Boots","Oriental Shoes","Patched Boots","Pirate Boots","Steel Boots","Terra Boots","Bandana","Bonelord Helmet",
+	"Cobra Crown","Devil Helmet","Flower Wreath","Glacier Mask","Helmet of The Lost","Krimhorn Helmet","Lightning Headband","Magma Monocle",
+	"Pirate Hat","Ragnir Helmet","Skull Helmet","Terra Hood","Witch Hat","Ancient Amulet","Beetle Necklace","Crystal Necklace","Crystal Ring",
+	"Death Ring","Demonbone Amulet","Emerald Bangle","Glacier Amulet","Gold Ring","Horn","Leviathan's Amulet","Lightning Pendant","Magma Amulet",
+	"Onyx Pendant","Platinum Amulet","Ring of the Sky","Ruby Necklace","Sacred Tree Amulet","Scarab Amulet","Shockwave Amulet","Silver Brooch",
+	"Terra Amulet","Glacier Kilt","Golden Legs","Leaf Legs","Lightning Legs","Magma Legs","Mammoth Fur Shorts","Pirate Knee Breeches","Terra Legs",
+	"Doll","Hieroglyph Banner","Light Shovel","Model Ship","Pharaoh Banner","Pirate Voodoo Doll","Voodoo Doll","War Horn","Bone Shield",
+	"Castle Shield","Dark Shield","Demon Shield","Griffin Shield","Mastermind Shield","Medusa Shield","Norse Shield","Rift Shield","Scarab Shield",
+	"Tempest Shield","Tortoise Shield","Abyss Hammer","Amber Staff","Assassin Dagger","Beastslayer Axe","Berserker","Blacksteel Sword",
+	"Blessed Sceptre","Brutetamer's Staff","Chain Bolter","Chaos Mace","Composite Hornbow","Cranial Basher","Crystal Crossbow","Crystal Mace",
+	"Crystal Sword","Daramian Mace","Daramian Waraxe","Demonrage Sword","Diamond Sceptre","Djinn Blade","Dragon Slayer","Dragonbone Staff",
+	"Dreaded Cleaver","Elvish Bow","Epee","Furry Club","Guardian Halberd","Hammer of Wrath","Headchopper","Heavy Mace","Heavy Machete","Heavy Trident",
+	"Heroic Axe","Jade Hammer","Lunar Staff","Mammoth Whopper","Mercenary Sword","Mycological Bow","Mystic Blade","Naginata","Nightmare Blade",
+	"Noble Axe","Orcish Maul","Pair of Iron Fists","Pharaoh Sword","Relic Sword","Rift Bow","Rift Crossbow","Rift Lance","Royal Axe","Ruthless Axe",
+	"Sapphire Hammer","Silver Dagger","Spiked Squelcher","Taurus Mace","The Justice Seeker","Vile Axe","War Axe","Wyvern Fang"
 }
 local minCap = 400
 

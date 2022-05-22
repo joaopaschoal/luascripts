@@ -6,6 +6,7 @@ suppliesBP = "Grey backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
+energyRingBP = "Beach Backpack"
 
 ----------- Supplies Setup -----------
 potions = {
@@ -27,6 +28,16 @@ spellWhenManaFull = "utani gran hur"
 flgEquipSoftBoots = true
 manaToUp = 70
 normalBoots = "Magma Boots"
+
+----------- EmergencyEquip --------------
+flgEmergencyEquip = true
+emergencyItemId = 3051 -- energy ring
+emergencyItemUsingId = 3088 -- energy ring using
+placeToEquip = "ring"
+emergencyTrigger = "trapped"
+creaturesToEquip = 6
+creaturesToDequip = 4
+bpToDequip = energyRingBP
 
 ----------- Food Setup -----------
 flgWithdrawFood = true
@@ -67,7 +78,7 @@ flgCastUturaMasSio = true
 
 
 Targeting.Start()
---Looter.Start()
+Looter.Start()
 
 registerEventListener(WALKER_SELECTLABEL, "onLabel")
 print("ED Summer Courts!")
@@ -90,9 +101,6 @@ function onLabel(label)
 		if (flgKeepManaHigh) then
 			Module.Start("keepManaHigh")
 		end
-		if (flgKeepHPHigh) then
-			Module.Start("keepHPHigh")
-		end
 		if (flgCastSpellWhenManaFull) then
 			Module.Start("castSpellWhenManaFull")
 		end
@@ -102,20 +110,14 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Start("equipSoftBoots")
 		end
-		if (flgEquipRing) then
-			Module.Start("equipRing")
-		end
-		if (flgEquipAmulet) then
-			Module.Start("equipAmulet")
+		if (flgEmergencyEquip) then
+			Module.Start("emergencyEquip")
 		end
 		if (flgAttackHighestHpCreature) then
 			Module.Start("attackHighestHpCreature")
 		end
 		if (flgAttackClosestCreature) then
 			Module.Start("attackClosestCreature")
-		end
-		if (flgStopAttackSingleHighHpCreature) then
-			Module.Start("stopAttackSingleHighHpCreature")
 		end
 		if (flgCastUturaMasSio) then
 			Module.Start("castUturaMasSio")
@@ -140,11 +142,8 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Stop("equipSoftBoots")
 		end
-		if (flgEquipRing) then
-			Module.Stop("equipRing")
-		end
-		if (flgEquipAmulet) then
-			Module.Stop("equipAmulet")
+		if (flgEmergencyEquip) then
+			Module.Stop("emergencyEquip")
 		end
 		if (flgSwitchWeapons) then
 			Module.Stop("switchWeapons")
@@ -154,9 +153,6 @@ function onLabel(label)
 		end
 		if (flgAttackClosestCreature) then
 			Module.Stop("attackClosestCreature")
-		end
-		if (flgStopAttackSingleHighHpCreature) then
-			Module.Stop("stopAttackSingleHighHpCreature")
 		end
 		if (flgCastUturaMasSio) then
 			Module.Stop("castUturaMasSio")
@@ -184,7 +180,7 @@ function onLabel(label)
 		wait(1000)
 		Self.CloseContainers()
 		wait(1000)
-		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true})
+		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(energyRingBP), true})
 		wait(1000)
 		Walker.Start()
 	
@@ -238,6 +234,17 @@ function onLabel(label)
 		print("Withdrawing small emeralds...")
 		if (Self.ItemCount(smallEmeraldID) == 0) then
 			Self.WithdrawItems(smallEmeraldBox, {smallEmeraldID, stackBP, 1})
+		end
+		Walker.Start()
+		
+	elseif (label == "WithdrawEnergyRings") then
+		Walker.Stop()
+		local ringsAmout = 20
+		local energyRingID = Item.GetID("energy ring")
+		local energyRingBox = 8
+		print("Withdrawing energy rings...")
+		if (Self.ItemCount(energyRingBP) < ringsAmout) then
+			Self.WithdrawItems(energyRingBox, {energyRingID, energyRingBP, (ringsAmout - Self.ItemCount(energyRingID))})
 		end
 		Walker.Start()
 		

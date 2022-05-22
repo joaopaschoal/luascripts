@@ -6,6 +6,7 @@ suppliesBP = "Grey backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
+energyRingBP = "Beach Backpack"
 
 ----------- Supplies Setup -----------
 potions = {
@@ -27,6 +28,16 @@ spellWhenManaFull = "utani gran hur"
 flgEquipSoftBoots = true
 manaToUp = 70
 normalBoots = "Magma Boots"
+
+----------- EmergencyEquip --------------
+flgEmergencyEquip = true
+emergencyItemId = 3051 -- energy ring
+emergencyItemUsingId = 3088 -- energy ring using
+placeToEquip = "ring"
+emergencyTrigger = "trapped"
+creaturesToEquip = 6
+creaturesToDequip = 4
+bpToDequip = energyRingBP
 
 ----------- Food Setup -----------
 flgWithdrawFood = true
@@ -70,7 +81,7 @@ flgOrganizeSupplies = true
 
 
 Targeting.Start()
---Looter.Start()
+Looter.Start()
 
 registerEventListener(WALKER_SELECTLABEL, "onLabel")
 print("MS Summer Courts!")
@@ -104,6 +115,9 @@ function onLabel(label)
 		end
 		if (flgEquipSoftBoots) then
 			Module.Start("equipSoftBoots")
+		end
+		if (flgEmergencyEquip) then
+			Module.Start("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Start("equipRing")
@@ -139,6 +153,9 @@ function onLabel(label)
 		end
 		if (flgEquipSoftBoots) then
 			Module.Stop("equipSoftBoots")
+		end
+		if (flgEmergencyEquip) then
+			Module.Stop("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Stop("equipRing")
@@ -181,7 +198,7 @@ function onLabel(label)
 		wait(1000)
 		Self.CloseContainers()
 		wait(1000)
-		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true})
+		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(energyRingBP), true})
 		wait(1000)
 		Walker.Start()
 	
@@ -234,6 +251,17 @@ function onLabel(label)
 		print("Withdrawing small emeralds...")
 		if (Self.ItemCount(smallEmeraldID) == 0) then
 			Self.WithdrawItems(smallEmeraldBox, {smallEmeraldID, stackBP, 1})
+		end
+		Walker.Start()
+	
+	elseif (label == "WithdrawEnergyRings") then
+		Walker.Stop()
+		local ringsAmout = 20
+		local energyRingID = Item.GetID("energy ring")
+		local energyRingBox = 8
+		print("Withdrawing energy rings...")
+		if (Self.ItemCount(energyRingBP) < ringsAmout) then
+			Self.WithdrawItems(energyRingBox, {energyRingID, energyRingBP, (ringsAmout - Self.ItemCount(energyRingID))})
 		end
 		Walker.Start()
 		

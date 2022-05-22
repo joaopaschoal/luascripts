@@ -240,18 +240,23 @@ function organizeSupplies(module)
 		for _,v in ipairs(supplies) do
 			if (Item.GetID(v["name"]) == item.id and not Item.isFood(item.id)) then
 				local targetBp = suppliesBP
+				if ammoBP and item.id == Item.GetID("crystalline arrow") then
+					targetBp = ammoBP
+				end
 				if v["bp"] then
 					targetBp = v["bp"]
 				end
 				bp1:MoveItemToContainer(spot, Container.New(targetBp):Index())
+				module:Delay(500)
 				break
 			end
 		end
 		if ((item.id == 3031 or item.id == 3035 or item.id == 3043) and goldBP) then
 			bp1:MoveItemToContainer(spot, Container.New(goldBP):Index())
+			module:Delay(500)
 			break
 		end
-		module:Delay(500)
+		module:Delay(200)
 	end
 	module:Delay(1000)
 end
@@ -268,7 +273,7 @@ function keepManaHigh(module)
 		end
 		Walker.Start()
 	end
-	module:Delay(200)
+	module:Delay(400)
 end
 
 function keepHPHigh(module)
@@ -283,7 +288,7 @@ function keepHPHigh(module)
 		end
 		Walker.Start()
 	end
-	module:Delay(200)
+	module:Delay(400)
 end
 
 function useCoins(module)  
@@ -295,7 +300,7 @@ function useCoins(module)
             local item = cont:GetItemData(spot)
             if ((item.id == goldId or item.id == platinumId) and item.count == 100) then
 				cont:UseItem(spot, True)
-				module:Delay(200)
+				module:Delay(450)
             end
         end
         cont = cont:GetNext()
@@ -345,37 +350,44 @@ function equipSoftBoots(module)
     end
     if Self.isInPz() then
         Self.Equip(Item.GetID(normalBoots), "feet")
+		module:Delay(1000)
     end
 	module:Delay(500)
 end
 
-function equipMightRing(module)
-	-- global params: triggerEquipMightRing, creaturesToEquipMightRing, creaturesToDequipMightRing, targetCreatures, hpToEquipMightRing, hpToDequipMightRing, bpToDequip
-	triggerEquipMightRing = triggerEquipMightRing or "lowhp"
-	hpToEquipMightRing = hpToEquipMightRing or 30
-	hpToDequipMightRing = hpToDequipMightRing or 75
-	creaturesToEquipMightRing = creaturesToEquipMightRing or 6
-	creaturesToDequipMightRing = 3
-	bpToDequip = bpToDequip or mainBP
+function emergencyEquip(module)
+	-- global params: emergencyItemId, placeToEquip, emergencyTrigger, hpToEquip, hpToDequip, creaturesToEquip, creaturesToDequip, bpToDequip, targetCreatures
 	local mightRingId = 3048
+	emergencyItemId = emergencyItemId or mightRingId
+	emergencyItemUsingId = emergencyItemUsingId or emergencyItemId
+	placeToEquip = placeToEquip or "ring"
+	emergencyTrigger = emergencyTrigger or "lowhp"
+	hpToEquip = hpToEquip or 30
+	hpToDequip = hpToDequip or 75
+	creaturesToEquip = creaturesToEquip or 6
+	creaturesToDequip = creaturesToDequip or 3
+	bpToDequip = bpToDequip or mainBP
 	
-	local monsterCount = getMonsterCount(targetCreatures, 1)
+	
+	local monsterCount = getMonsterCount(targetCreatures, 2)
+	local equipedItemId = placeToEquip == "amulet" and Self.Amulet().id or Self.Ring().id
+	local currentManaPct = getManaPercent()
     if (
-		((triggerEquipMightRing == "lowhp" and getHPPercent() <= hpToEquipMightRing) or (triggerEquipMightRing == "trapped" and monsterCount >= creaturesToEquipMightRing))
-			and Self.Ring().id ~= mightRingId
-			and Self.ItemCount(mightRingId) > 0
+		((emergencyTrigger == "lowhp" and getHPPercent() <= hpToEquip) or (emergencyTrigger == "trapped" and monsterCount >= creaturesToEquip))
+			and equipedItemId ~= emergencyItemUsingId
+			and Self.ItemCount(emergencyItemId) > 0
 			and not Self.isInPz()
 	) then
-        Self.Equip(mightRingId, "ring")
-		useRingEndTime = os.time() + 10
+        Self.Equip(emergencyItemId, placeToEquip)
+		useItemEndTime = os.time() + 1
         module:Delay(1000)
     elseif (
-		(((triggerEquipMightRing == "lowhp" and getHPPercent() >= hpToDequipMightRing) or (triggerEquipMightRing == "trapped" and monsterCount <= creaturesToDequipMightRing)) and Self.Ring().id == mightRingId and (useRingEndTime == nil or os.time() > useRingEndTime)) or Self.isInPz()
+		(((emergencyTrigger == "lowhp" and getHPPercent() >= hpToDequip) or (emergencyTrigger == "trapped" and (monsterCount <= creaturesToDequip or currentManaPct <= 25))) and equipedItemId == emergencyItemUsingId and (useItemEndTime == nil or os.time() > useItemEndTime)) or Self.isInPz()
 	) then
-        Self.Dequip('ring', Container.New(bpToDequip))
+        Self.Dequip(placeToEquip, Container.New(bpToDequip))
         module:Delay(1000)
     end
-	module:Delay(500)
+	module:Delay(350)
 end
  
 function attackHighestHpCreature(module)
@@ -418,7 +430,7 @@ function castUtitoTempo(module)
 		Self.Cast("utito tempo")
 		utitoEndTime = os.time() + 10
 	end
-	module:Delay(800)
+	module:Delay(900)
 end
 
 function castUturaMasSio(module)
@@ -426,7 +438,7 @@ function castUturaMasSio(module)
 		Self.Cast("utura mas sio")
 		uturaEndTime = os.time() + 120
 	end
-	module:Delay(800)
+	module:Delay(10000)
 end
 
 function stopAttackSingleHighHpCreature(module)
@@ -449,19 +461,14 @@ function equipLastFromContainers(itemId, placeToEquip, amount)
 	local lastSlot = -1
 	local bp = nil
 	for i = 0, #Container.GetIndexes() - 1 do
-		print('a')
 		local c = Container.GetFromIndex(i)
 		for s = 0, c:ItemCount() - 1 do
-			print('b '..s)
-			print('ID: '..c:GetItemData(s).id)
 			if (itemId == c:GetItemData(s).id and s > lastSlot) then
-				print('c')
 				bp = c
 				lastSlot = s
 			end
 		end
 	end
-	print('d')
 	if (lastSlot >= 0) then
 		bp:MoveItemToEquipment(lastSlot, placeToEquip)
 	end
@@ -563,7 +570,7 @@ Module.New("attackClosestCreature", attackClosestCreature, false)
 Module.New("stopAttackSingleHighHpCreature", stopAttackSingleHighHpCreature, false)
 Module.New("makeDiamondArrows", makeDiamondArrows, false)
 Module.New("equipSoftBoots", equipSoftBoots, false)
-Module.New("equipMightRing", equipMightRing, false)
+Module.New("emergencyEquip", emergencyEquip, false)
 Module.New("equipRing", equipRing, false)
 Module.New("equipAmulet", equipAmulet, false)
 Module.New("useCoins", useCoins, false)

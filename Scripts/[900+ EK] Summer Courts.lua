@@ -18,9 +18,9 @@ potions = {
 healthPotion = "supreme health potion"
 manaPotion = "mana potion"
 flgKeepManaHigh = true
-minManaPercent = 95
+minManaPercent = 90
 flgKeepHPHigh = true
-minHPPercent = 98
+minHPPercent = 90
 healSpell = "exura ico"
 flgCastSpellWhenManaFull = false
 spellWhenManaFull = "utani hur"
@@ -34,10 +34,13 @@ normalBoots = "Cobra Boots"
 flgEquipRing = true
 ringToEquip = "Ring Of Healing"
 
-flgEquipMightRing = true
-triggerEquipMightRing = "lowhp"
-hpToEquipMightRing = 20
-hpToDequipMightRing = 80
+----------- EmergencyEquip --------------
+flgEmergencyEquip = true
+emergencyItemId = 3048 -- might ring
+placeToEquip = "ring"
+emergencyTrigger = "lowhp"
+hpToEquip = 20
+hpToDequip = 80
 bpToDequip = mightRingBP
 
 ----------- Food Setup -----------
@@ -124,8 +127,8 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Start("equipSoftBoots")
 		end
-		if (flgEquipMightRing) then
-			Module.Start("equipMightRing")
+		if (flgEmergencyEquip) then
+			Module.Start("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Start("equipRing")
@@ -165,8 +168,8 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Stop("equipSoftBoots")
 		end
-		if (flgEquipMightRing) then
-			Module.Stop("equipMightRing")
+		if (flgEmergencyEquip) then
+			Module.Stop("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Stop("equipRing")

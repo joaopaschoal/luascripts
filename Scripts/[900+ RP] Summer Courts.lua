@@ -6,7 +6,7 @@ suppliesBP = "Grey backpack"
 stackBP = "Green backpack"
 rareBP = "Blue backpack"
 goldBP = "Golden Backpack"
-mightRingBP = "Yellow Backpack"
+energyRingBP = "Beach Backpack"
 ammoBP = "Red Backpack"
 
 ----------- Supplies Setup -----------
@@ -34,14 +34,19 @@ manaToUp = 80
 normalBoots = "Dragon Scale Boots"
 
 ----------- Rings and Amulets -----------
-flgEquipRing = true
+flgEquipRing = false
 ringToEquip = "Ring Of Blue Plasma"
 
-flgEquipMightRing = true
-triggerEquipMightRing = "trapped"
-creaturesToEquipMightRing = 5
-creaturesToDequipMightRing = 3
-bpToDequip = mightRingBP
+----------- EmergencyEquip --------------
+flgEmergencyEquip = true
+flgEmergencyEquip = true
+emergencyItemId = 3051 -- energy ring
+emergencyItemUsingId = 3088 -- energy ring using
+placeToEquip = "ring"
+emergencyTrigger = "trapped"
+creaturesToEquip = 8
+creaturesToDequip = 5
+bpToDequip = energyRingBP
 
 ----------- Food Setup -----------
 flgWithdrawFood = true
@@ -118,8 +123,8 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Start("equipSoftBoots")
 		end
-		if (flgEquipMightRing) then
-			Module.Start("equipMightRing")
+		if (flgEmergencyEquip) then
+			Module.Start("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Start("equipRing")
@@ -156,8 +161,8 @@ function onLabel(label)
 		if (flgEquipSoftBoots) then
 			Module.Stop("equipSoftBoots")
 		end
-		if (flgEquipMightRing) then
-			Module.Stop("equipMightRing")
+		if (flgEmergencyEquip) then
+			Module.Stop("emergencyEquip")
 		end
 		if (flgEquipRing) then
 			Module.Stop("equipRing")
@@ -200,7 +205,7 @@ function onLabel(label)
 		wait(1000)
 		Self.CloseContainers()
 		wait(1000)
-		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(mightRingBP), true}, {Item.GetID(ammoBP), true})
+		Self.OpenMainBackpack(true):OpenChildren({Item.GetID(suppliesBP), true}, {Item.GetID(stackBP), true}, {Item.GetID(rareBP), true}, {Item.GetID(goldBP), true}, {Item.GetID(energyRingBP), true}, {Item.GetID(ammoBP), true})
 		wait(1000)
 		Walker.Start()
 	
@@ -265,14 +270,14 @@ function onLabel(label)
 		end
 		Walker.Start()
 		
-	elseif (label == "WithdrawMightRings") then
+	elseif (label == "WithdrawEnergyRings") then
 		Walker.Stop()
 		local ringsAmout = 20
-		local mightRingID = Item.GetID("might ring")
-		local mightRingBox = 8
-		print("Withdrawing might rings...")
-		if (Self.ItemCount(mightRingBP) < ringsAmout) then
-			Self.WithdrawItems(mightRingBox, {mightRingID, mightRingBP, (ringsAmout - Self.ItemCount(mightRingID))})
+		local energyRingID = Item.GetID("energy ring")
+		local energyRingBox = 8
+		print("Withdrawing energy rings...")
+		if (Self.ItemCount(energyRingBP) < ringsAmout) then
+			Self.WithdrawItems(energyRingBox, {energyRingID, energyRingBP, (ringsAmout - Self.ItemCount(energyRingID))})
 		end
 		Walker.Start()
 		
