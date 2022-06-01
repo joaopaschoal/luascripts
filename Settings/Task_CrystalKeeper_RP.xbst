@@ -1,0 +1,303 @@
+<panel name="Spell Shooter">
+	<control name="shooterList">
+		<item spell="exevo mas san" rune="3155" srange="6" type="4" reason="0" minhp="0" maxhp="100" mana="10" count="3" creature="Crystalcrusher,Wyvern,Earth Elemental" danger="4" targ="0" enabled="1"/>
+		<item spell="spell words" rune="3161" srange="3" type="3" reason="0" minhp="0" maxhp="100" mana="10" count="1" creature="Crystalcrusher,Wyvern,Earth Elemental" danger="4" targ="0" enabled="1"/>
+	</control>
+</panel>
+<panel name="Dynamic Lure">
+	<control name="LureList">
+		<item count="3" until="1" prioMax="9" prioMin="4" prioRaw="104" enabled="0"/>
+	</control>
+	<control name="AttackWhileLuring" value="1"/>
+</panel>
+<panel name="Self Healer">
+	<control name="SpellList">
+		<item spell="exura gran san" mana="0" vcomp="0" vsign="1" vrandom="0" vvalue="75" enabled="1"/>
+		<item spell="exura san" mana="0" vcomp="0" vsign="1" vrandom="0" vvalue="90" enabled="1"/>
+	</control>
+	<control name="ItemList">
+		<item id="23374" vcomp="0" vsign="1" vrandom="0" vvalue="60" enabled="1"/>
+		<item id="23374" vcomp="0" vsign="3" vrandom="0" vvalue="60" enabled="1"/>
+		<item id="237" vcomp="0" vsign="3" vrandom="1" vvalue="85" enabled="1"/>
+	</control>
+</panel>
+<panel name="Support">
+	<control name="HiHealSpell" value="Exura"/>
+	<control name="HiHealHealth" value="90"/>
+	<control name="HiHealRange" value="5"/>
+	<control name="HiHealMana" value="20"/>
+	<control name="HiHealEnable" value="0"/>
+	<control name="LoHealSpell" value="Exura Gran"/>
+	<control name="LoHealHealth" value="55"/>
+	<control name="LoHealPerc" value="5"/>
+	<control name="LoHealMana" value="70"/>
+	<control name="LoHealEnable" value="0"/>
+	<control name="PotHealID" value="266"/>
+	<control name="PotHealHealth" value="50"/>
+	<control name="PotHealRange" value="5"/>
+	<control name="PotHealEnable" value="0"/>
+	<control name="ManaRestoreID" value="268"/>
+	<control name="ManaRestoreMana" value="50"/>
+	<control name="ManaRestoreEnable" value="0"/>
+</panel>
+<panel name="Frag Helper">
+	<control name="HoldTarg" value="1"/>
+	<control name="ComboEnable" value="0"/>
+</panel>
+<panel name="Tools">
+	<control name="EnableAntiIdle" value="1"/>
+	<control name="EnableEatFood" value="1"/>
+	<control name="EnableReconnect" value="0"/>
+	<control name="LightEnable" value="1"/>
+	<control name="XRayEnable" value="0"/>
+	<control name="ShowLookIDs" value="1"/>
+	<control name="ShowManaBar" value="1"/>
+	<control name="ShowBPInfo" value="1"/>
+	<control name="EnableAdvancedInfo" value="1"/>
+</panel>
+<panel name="Visuals">
+	<control name="LightEnable" value="1"/>
+	<control name="XRayEnable" value="0"/>
+	<control name="ShowLookIDs" value="1"/>
+	<control name="ShowManaBar" value="1"/>
+	<control name="ShowBPInfo" value="1"/>
+	<control name="EnableSmallBPs" value="0"/>
+	<control name="EnableAdvancedInfo" value="1"/>
+	<control name="ShowCleanWalls" value="0"/>
+	<control name="ShowDiagnostics" value="0"/>
+</panel>
+<panel name="Get Scripts">
+</panel>
+<panel name="Combo Options">
+	<control name="ComboSayLeader" value=""/>
+	<control name="ComboSayPhrase" value=""/>
+	<control name="ComboSayEnable" value="0"/>
+	<control name="ComboShotLeader" value=""/>
+	<control name="ComboShotType" value="0"/>
+	<control name="ComboShotEnable" value="0"/>
+	<control name="ComboExivaLeader" value=""/>
+	<control name="ComboExivaEnable" value="0"/>
+	<control name="ComboParaWatch" value="0"/>
+	<control name="ComboParaEnable" value="0"/>
+	<control name="ComboPartyWatch" value="0"/>
+	<control name="ComboPartyEnable" value="0"/>
+	<control name="ComboAttackSpell" value="Exevo Gran Mas Frigo"/>
+	<control name="ComboAttackSpellEnable" value="0"/>
+	<control name="ComboAttackRuneID" value="3155"/>
+	<control name="ComboAttackRuneEnable" value="0"/>
+	<control name="ComboFocusType" value="0"/>
+</panel>
+<panel name="HUD">
+	<control name="HUDItemList">
+		<item textColor="9" x="5" y="5" pos="4" checked="0"/>
+		<item textColor="1" x="5" y="5" pos="6" checked="1"/>
+		<item textColor="7" x="5" y="5" pos="0" checked="1"/>
+		<item textColor="1" x="5" y="5" pos="8" checked="1"/>
+		<item textColor="9" x="5" y="5" pos="10" checked="1"/>
+		<item textColor="13" x="5" y="5" pos="5" checked="1"/>
+		<item textColor="9" x="5" y="5" pos="4" checked="1"/>
+		<item textColor="0" x="0" y="0" pos="0" checked="0"/>
+	</control>
+	<control name="HPPercOnClick" value="0"/>
+	<control name="MPPercOnClick" value="0"/>
+	<control name="MPPercClickEnable" value="0"/>
+	<control name="MPPercClickEnable" value="0"/>
+</panel>
+<panel name="Recent Loot">
+	<control name="LootMonsterList">
+	</control>
+	<control name="DisplaySelectLoot" value="0"/>
+	<control name="HideNothingLoot" value="0"/>
+</panel>
+<panel name="Spell Timers">
+	<control name="HUDSpellTimersList">
+		<item textColor="9" x="5" y="5" pos="4" checked="1"/>
+		<item textColor="1" x="5" y="5" pos="6" checked="1"/>
+		<item textColor="7" x="5" y="5" pos="0" checked="1"/>
+		<item textColor="1" x="5" y="5" pos="8" checked="1"/>
+		<item textColor="9" x="5" y="5" pos="10" checked="1"/>
+		<item textColor="13" x="5" y="5" pos="5" checked="1"/>
+		<item textColor="9" x="5" y="5" pos="4" checked="1"/>
+	</control>
+</panel>
+<panel name="Kill Counters">
+	<control name="KillCounterBox">
+	</control>
+	<control name="DisplaySelectCounters" value="0"/>
+	<control name="DisplayCountRatios" value="0"/>
+</panel>
+<panel name="Battle Information">
+	<control name="ShowTakenDamage" value="1"/>
+	<control name="ShowTakenAvgDamage" value="1"/>
+	<control name="ShowTakenBurstDamage" value="1"/>
+	<control name="ShowDealtDamage" value="1"/>
+	<control name="ShowTarget" value="1"/>
+	<control name="ShowFollow" value="1"/>
+	<control name="ShowExiva" value="1"/>
+</panel>
+<panel name="Experience Information">
+	<control name="ShowHourlyExp" value="1"/>
+	<control name="ShowExpTogo" value="1"/>
+	<control name="ShowTimeLeft" value="1"/>
+</panel>
+<panel name="Condition Manager">
+	<control name="PoisonCureLimit" value="6"/>
+	<control name="PoisonCureMana" value="20"/>
+	<control name="PoisonCureEnable" value="0"/>
+	<control name="DeathCureLimit" value="7"/>
+	<control name="DeathCureMana" value="30"/>
+	<control name="DeathCureEnable" value="0"/>
+	<control name="PhysicalCureLimit" value="5"/>
+	<control name="PhysicalCureMana" value="30"/>
+	<control name="PhysicalCureEnable" value="0"/>
+	<control name="FireCureLimit" value="20"/>
+	<control name="FireCureMana" value="30"/>
+	<control name="FireCureEnable" value="0"/>
+	<control name="EnergyCureLimit" value="15"/>
+	<control name="EnergyCureMana" value="30"/>
+	<control name="EnergyCureEnable" value="0"/>
+	<control name="ParaCureEnable" value="1"/>
+	<control name="ParaCureMana" value="20"/>
+	<control name="ParaCureSpell" value="exura"/>
+	<control name="HasteCastMana" value="100"/>
+	<control name="HasteCastSpell" value="utani hur"/>
+	<control name="HasteCastEnable" value="0"/>
+	<control name="InvisibleCastMana" value="50"/>
+	<control name="InvisibleCastEnable" value="0"/>
+	<control name="ShieldCastMana" value="50"/>
+	<control name="ShieldCastEnable" value="0"/>
+	<control name="RecoveryCastEnable" value="0"/>
+	<control name="RecoveryCastType" value="1"/>
+	<control name="RecoveryCastMana" value="75"/>
+	<control name="RecoveryCheckPzEnable" value="1"/>
+</panel>
+<panel name="Equipment Manager">
+	<control name="AmmoRefillID" value="15793"/>
+	<control name="AmmoRefillEnable" value="1"/>
+	<control name="WeaponRefillID" value="7368"/>
+	<control name="WeaponRefillEnable" value="0"/>
+</panel>
+<panel name="Targeting">
+	<control name="TargetingList" antiks="0">
+		<item type="Crystalcrusher" chs="0" max="100" min="0" prio="4" prox="7" count="1" elastic="0"/>
+		<item type="Wyvern" chs="0" max="100" min="0" prio="6" prox="7" count="1" elastic="0"/>
+		<item type="Earth Elemental" chs="0" max="100" min="0" prio="6" prox="7" count="1" elastic="0"/>
+	</control>
+</panel>
+<panel name="Walker">
+	<control name="WaypointList">
+		<item text="Start:" tag="255"/>
+		<item text="Stand (32828, 31765, 10)" tag="1"/>
+		<item text="Reach Depot" tag="253"/>
+		<item text="Backpacks:" tag="255"/>
+		<item text="InitialDelay:" tag="255"/>
+		<item text="wait(90*60*1000)" tag="254"/>
+		<item text="GoTask:" tag="255"/>
+		<item text="WithdrawFood:" tag="255"/>
+		<item text="Node (32808, 31755, 10)" tag="0"/>
+		<item text="Node (32802, 31775, 10)" tag="0"/>
+		<item text="Stand (32805, 31798, 10)" tag="1"/>
+		<item text="Self.SayToNpc({'hi', 'mission', 'crystal keeper', 'mission', 'spark hunting'}, 65)" tag="254"/>
+		<item text="Node (32802, 31775, 10)" tag="0"/>
+		<item text="Stand (32795, 31761, 10)" tag="1"/>
+		<item text="StartTasksChecking:" tag="255"/>
+		<item text="Stand (33008, 31864, 13)" tag="1"/>
+		<item text="KeepDoingTask:" tag="255"/>
+		<item text="Node (33005, 31856, 13)" tag="0"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33011, 31853, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33020, 31852, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33020, 31863, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Node (33031, 31855, 13)" tag="0"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33039, 31857, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33034, 31866, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Node (33031, 31850, 13)" tag="0"/>
+		<item text="Stand (33032, 31837, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Node (33031, 31855, 13)" tag="0"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Node (33036, 31862, 13)" tag="0"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Node (33024, 31856, 13)" tag="0"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="Stand (33020, 31863, 13)" tag="1"/>
+		<item text="wait(1000)" tag="254"/>
+		<item text="CheckTaskDone:" tag="255"/>
+		<item text="Leave:" tag="255"/>
+		<item text="Node (33008, 31854, 13)" tag="0"/>
+		<item text="Node (33004, 31860, 13)" tag="0"/>
+		<item text="Stand (33000, 31871, 13)" tag="1"/>
+		<item text="Node (32802, 31775, 10)" tag="0"/>
+		<item text="Stand (32805, 31798, 10)" tag="1"/>
+		<item text="Self.SayToNpc({'hi', 'report', 'crystal keeper', 'report', 'spark hunting'}, 65)" tag="254"/>
+		<item text="DropTaskItems:" tag="255"/>
+		<item text="Node (32802, 31775, 10)" tag="0"/>
+		<item text="Node (32808, 31755, 10)" tag="0"/>
+		<item text="Stand (32828, 31765, 10)" tag="1"/>
+		<item text="Reach Depot" tag="253"/>
+		<item text="NextTaskDelay:" tag="255"/>
+		<item text="wait(5*60*60*1000)" tag="254"/>
+		<item text="NextTaskDelay:" tag="255"/>
+		<item text="Walker.Goto('GoTask')" tag="254"/>
+	</control>
+</panel>
+<panel name="Walker Options">
+	<control name="ropeOption" value="0"/>
+	<control name="shovelOption" value="0"/>
+</panel>
+<panel name="Looter">
+	<control name="LootList" mode="1" minimum="0" maximum="1000" skinner="0" unlisted="1">
+		<item ID="3031" action="4" deposit="0"/>
+		<item ID="3035" action="4" deposit="0"/>
+	</control>
+</panel>
+<panel name="Pathfinder">
+	<control name="walkOnFireEnable" value="0"/>
+	<control name="walkOnFurnitureEnable" value="1"/>
+	<control name="walkOnMaroonGround" value="0"/>
+	<control name="pathThroughRangedCreatures" value="0"/>
+	<control name="walkWithMapclicks" value="0"/>
+</panel>
+<panel name="Mount">
+</panel>
+<panel name="Special Areas">
+	<control name="AreaList">
+	</control>
+</panel>
+<panel name="Alarms">
+	<control name="disAlarm" value="1"/>
+	<control name="damAlarm" value="0"/>
+	<control name="lhpAlarm" value="0"/>
+	<control name="lhpAlarmPercent" value="50"/>
+	<control name="pmAlarm" value="0"/>
+	<control name="creatureAlarm" value="0"/>
+	<control name="attackAlarm" value="0"/>
+	<control name="attackAlarmYellow" value="1"/>
+	<control name="playerAlarm" value="0"/>
+	<control name="playerAlarmLog" value="0"/>
+	<control name="stuckAlarm" value="0"/>
+	<control name="burstAlarm" value="0"/>
+	<control name="burstAlarmPercent" value="500"/>
+	<control name="averageAlarm" value="0"/>
+	<control name="averageAlarmPercent" value="200"/>
+	<control name="alarmPartyIgnore" value="0"/>
+</panel>
+<panel name="Scripter">
+	<control name="RunningScriptList">
+		<script name="Task_CrystalKeeper_RP.lua"><![CDATA[ZG9maWxlKCdqcExpYi5sdWEnKQ0KDQotLS0tLS0tLS0tLSBCUCBTZXR1cCAtLS0tLS0tLS0tLS0NCm1haW5CUCA9ICJCYWNrcGFjayBvZiBIb2xkaW5nIg0Kc3VwcGxpZXNCUCA9ICJHcmV5IGJhY2twYWNrIg0Kc3RhY2tCUCA9ICJHcmVlbiBiYWNrcGFjayINCnJhcmVCUCA9ICJCbHVlIGJhY2twYWNrIg0KZ29sZEJQID0gIkdvbGRlbiBCYWNrcGFjayINCmVuZXJneVJpbmdCUCA9ICJCZWFjaCBCYWNrcGFjayINCmFtbW9CUCA9ICJSZWQgQmFja3BhY2siDQoNCi0tLS0tLS0tLS0tIFN1cHBsaWVzIFNldHVwIC0tLS0tLS0tLS0tDQpwb3Rpb25zID0gew0KCXsgbmFtZSA9ICJ1bHRpbWF0ZSBzcGlyaXQgcG90aW9uIiwgbWluID0gNjAsIG1heCA9IDEwMDAsIGNvc3QgPSAzNTAgfQ0KfQ0KcnVuZXMgPSB7DQoJeyBuYW1lID0gImF2YWxhbmNoZSBydW5lIiwgbWluID0gMjAwLCBtYXggPSAxNDAwLCBjb3N0ID0gNDUgfQ0KfQ0KYW1tbyA9IHsNCgl7IG5hbWUgPSAiY3J5c3RhbGxpbmUgYXJyb3ciLCBtaW4gPSAzMDAsIG1heCA9IDkwMCwgY29zdCA9IDIwLCBicCA9IGFtbW9CUCB9DQp9DQoNCi0tLS0tLS0tLS0tIEhlYWxlciBTZXR1cCAtLS0tLS0tLS0tLQ0KaGVhbHRoUG90aW9uID0gIiINCm1hbmFQb3Rpb24gPSAidWx0aW1hdGUgc3Bpcml0IHBvdGlvbiINCmZsZ0Nhc3RTcGVsbFdoZW5NYW5hRnVsbCA9IHRydWUNCnNwZWxsV2hlbk1hbmFGdWxsID0gInV0YW5pIGh1ciINCg0KLS0tLS0tLS0tLS0gRm9vZCBTZXR1cCAtLS0tLS0tLS0tLQ0KZmxnV2l0aGRyYXdGb29kID0gdHJ1ZQ0KZm9vZERlcG90Qm94ID0gMTYNCmZvb2RJdGVtID0gImJyb3duIG11c2hyb29tIg0KZm9vZEJQVGFyZ2V0ID0gMA0KZm9vZEFtb3VudCA9IDEwMA0KDQotLS0tLS0tLS0tLSBFeHRyYSBTZXR0aW5ncyAtLS0tLS0tLS0tLQ0KbWluQ2FwID0gMjAwDQptaW5TdGFtaW5hID0gMTYgKiA2MA0KZmxnVXNlQ29pbnMgPSB0cnVlDQpmbGdEcm9wVmlhbHMgPSB0cnVlDQpmbGdPcmdhbml6ZVN1cHBsaWVzID0gdHJ1ZQ0KDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQ0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0NCg0KDQotLS0tLS0tLS0tLSBUYXNrIERhdGEgLS0tLS0tLS0tLS0NCmxvY2FsIHJlcGFpckNyeXN0YWxJZCA9IDE1NzAzDQpsb2NhbCBleHRyYWN0aW9uQ3J5c3RhbElkID0gMTU2OTYNCmxvY2FsIGRhbWFnZWRDcnlzdGFsSWQgPSAxNTc5Ng0KbG9jYWwgZGVhZENydXNoZXJJZCA9IDE2MTk0DQpsb2NhbCBmcmVzaERlYWRDcnVzaGVySWQgPSAxNjE5Nw0KbG9jYWwgZml4ZWRDcnlzdGFscyA9IDANCmxvY2FsIGdhdGhlcmVkU3BhcmtzID0gMA0KbG9jYWwgZml4ZWRDcnlzdGFsc0dvYWwgPSA4DQpsb2NhbCBnYXRoZXJlZFNwYXJrc0dvYWwgPSAxMA0KbG9jYWwgcmFuZ2VDaGtYID0gMg0KbG9jYWwgcmFuZ2VDaGtZID0gMg0KbG9jYWwgbWF4QXR0ZW1wcyA9IDgNCg0KVGFyZ2V0aW5nLlN0YXJ0KCkNCkxvb3Rlci5TdGFydCgpDQoNCnJlZ2lzdGVyRXZlbnRMaXN0ZW5lcihXQUxLRVJfU0VMRUNUTEFCRUwsICJvbkxhYmVsIikNCnByaW50KCJSUCBDcnlzdGFsS2VlcGVyIFRhc2tzISIpDQoNCndhaXQoMTAwMCkNCg0KZnVuY3Rpb24gaXNUYXNrc0RvbmUoKQ0KCXJldHVybiBmaXhlZENyeXN0YWxzID49IGZpeGVkQ3J5c3RhbHNHb2FsIGFuZCBnYXRoZXJlZFNwYXJrcyA+PSBnYXRoZXJlZFNwYXJrc0dvYWwNCmVuZA0KDQoNCmZ1bmN0aW9uIG9uTGFiZWwobGFiZWwpDQoJcHJpbnQobGFiZWwpDQoNCglpZiAobGFiZWwgPT0gIkJhY2twYWNrcyIpIHRoZW4NCgkJV2Fsa2VyLlN0b3AoKQ0KCQlwcmludCgiUmVzZXRpbmcgQmFja3BhY2tzLi4uIikNCgkJd2FpdCgxMDAwKQ0KCQlTZWxmLkNsb3NlQ29udGFpbmVycygpDQoJCXdhaXQoMTAwMCkNCgkJU2VsZi5PcGVuTWFpbkJhY2twYWNrKHRydWUpOk9wZW5DaGlsZHJlbih7SXRlbS5HZXRJRChzdXBwbGllc0JQKSwgdHJ1ZX0sIHtJdGVtLkdldElEKHN0YWNrQlApLCB0cnVlfSwge0l0ZW0uR2V0SUQocmFyZUJQKSwgdHJ1ZX0sIHtJdGVtLkdldElEKGdvbGRCUCksIHRydWV9LCB7SXRlbS5HZXRJRChlbmVyZ3lSaW5nQlApLCB0cnVlfSwge0l0ZW0uR2V0SUQoYW1tb0JQKSwgdHJ1ZX0pDQoJCXdhaXQoMTAwMCkNCgkJV2Fsa2VyLlN0YXJ0KCkNCgkJDQogCWVsc2VpZiAobGFiZWwgPT0gIldpdGhkcmF3Rm9vZCIpIHRoZW4NCgkJV2Fsa2VyLlN0b3AoKQ0KCQlwcmludCgiV2l0aGRyYXdpbmcgZm9vZC4uLiIpDQoJCWxvY2FsIGZvb2RJdGVtSWQgPSBJdGVtLkdldElEKGZvb2RJdGVtKQ0KCQlpZiAoZmxnV2l0aGRyYXdGb29kIGFuZCBTZWxmLkl0ZW1Db3VudChmb29kSXRlbUlkKSA8IGZvb2RBbW91bnQpIHRoZW4NCgkJCVNlbGYuV2l0aGRyYXdJdGVtcyhmb29kRGVwb3RCb3gsIHtmb29kSXRlbUlkLCBmb29kQlBUYXJnZXQsIChmb29kQW1vdW50IC0gU2VsZi5JdGVtQ291bnQoZm9vZEl0ZW1JZCkpfSkNCgkJZW5kDQoJCVdhbGtlci5TdGFydCgpDQoJDQoJZWxzZWlmIChsYWJlbCA9PSAiU3RhcnRUYXNrc0NoZWNraW5nIikgdGhlbg0KCQlmaXhlZENyeXN0YWxzID0gMA0KCQlnYXRoZXJlZFNwYXJrcyA9IDANCgkJTW9kdWxlLlN0YXJ0KCJjaGVja0RhbWFnZWRDcnlzdGFsc1Rhc2siKQ0KCQlNb2R1bGUuU3RhcnQoImNoZWNrRGVhZENydXNoZXJzVGFzayIpDQoJCQ0KCWVsc2VpZiAobGFiZWwgPT0gIkNoZWNrVGFza0RvbmUiKSB0aGVuDQoJCVdhbGtlci5Db25kaXRpb25hbEdvdG8oaXNUYXNrc0RvbmUoKSwgIkxlYXZlIiwgIktlZXBEb2luZ1Rhc2siKQ0KCQkNCgllbHNlaWYgKGxhYmVsID09ICJEcm9wVGFza0l0ZW1zIikgdGhlbg0KCQlsb2NhbCBwID0gU2VsZi5Qb3NpdGlvbigpDQoJCXdhaXQoMTAwMCkNCgkJU2VsZi5Ecm9wSXRlbShwLngsIHAueSwgcC56LCByZXBhaXJDcnlzdGFsSWQsIDEpDQoJCXdhaXQoMTAwMCkNCgkJU2VsZi5Ecm9wSXRlbShwLngsIHAueSwgcC56LCBleHRyYWN0aW9uQ3J5c3RhbElkLCAxKQ0KCQ0KCS0tIExhc3Qgb25MYWJlbCBlbmQ6DQoJZW5kDQplbmQNCg0KZnVuY3Rpb24gZGlzdGFuY2VYKHBvcykNCglyZXR1cm4gbWF0aC5hYnMocG9zLngtU2VsZi5Qb3NpdGlvbigpLngpDQplbmQNCg0KZnVuY3Rpb24gZGlzdGFuY2VZKHBvcykNCglyZXR1cm4gbWF0aC5hYnMocG9zLnktU2VsZi5Qb3NpdGlvbigpLnkpDQplbmQNCg0KZnVuY3Rpb24gZGlzdGFuY2UocG9zKQ0KCXJldHVybiBkaXN0YW5jZVgocG9zKSArIGRpc3RhbmNlWShwb3MpDQplbmQNCg0KDQpmdW5jdGlvbiBjaGVja0Zsb29yKGl0ZW1JZCwgcmFuZ2VYLCByYW5nZVkpDQoJcmFuZ2VYID0gcmFuZ2VYIG9yIDcNCglyYW5nZVkgPSByYW5nZVkgb3IgNQ0KCWxvY2FsIHAgPSBTZWxmLlBvc2l0aW9uKCkNCglmb3IgeCA9IC1yYW5nZVgsIHJhbmdlWCBkbw0KCQlmb3IgeSA9IC1yYW5nZVksIHJhbmdlWSBkbw0KCQkJaWYgKGl0ZW1JZCA9PSBNYXAuR2V0VG9wVXNlSXRlbShwLngreCwgcC55K3ksIHAueikuaWQpIHRoZW4NCgkJCQlyZXR1cm4ge3g9cC54K3gsIHk9cC55K3ksIHo9cC56fQ0KCQkJZW5kDQoJCWVuZA0KCWVuZA0KZW5kDQoNCmZ1bmN0aW9uIG1vdmVUb1Bvcyhwb3MsIHJhbmdlWCwgcmFuZ2VZKQ0KCXJhbmdlWCA9IHJhbmdlWCBvciA3DQoJcmFuZ2VZID0gcmFuZ2VZIG9yIDUNCglXYWxrZXIuU3RvcCgpDQoJbXlQb3MgPSBTZWxmLlBvc2l0aW9uKCkNCgl3aGlsZSAoZGlzdGFuY2UocG9zKSA+IDIgYW5kIGRpc3RhbmNlWChwb3MpIDw9IHJhbmdlWCBhbmQgZGlzdGFuY2VZKHBvcykgPD0gcmFuZ2VZKSBkbw0KCQlwcmludCgnRGlzdGFuY2UgaXM6ICcuLmRpc3RhbmNlKHBvcykuLicgUmFuZ2VYOiAnLi5yYW5nZVguLicsIFJhbmdlWTogJy4ucmFuZ2VZKQ0KCQkNCgkJbG9jYWwgc3RlcERpciA9IE1hcC5HZXREaXJlY3Rpb25UbyhTZWxmLlBvc2l0aW9uKCksIHBvcykNCgkJbG9jYWwgaW5jWCA9IChzdGVwRGlyID09IEVBU1Qgb3Igc3RlcERpciA9PSBOT1JUSEVBU1Qgb3Igc3RlcERpciA9PSBTT1VUSEVBU1QpIGFuZCAxIG9yICggKHN0ZXBEaXIgPT0gV0VTVCBvciBzdGVwRGlyID09IE5PUlRIV0VTVCBvciBzdGVwRGlyID09IFNPVVRIV0VTVCkgYW5kIC0xIG9yIDApDQoJCWxvY2FsIGluY1kgPSAoc3RlcERpciA9PSBTT1VUSCBvciBzdGVwRGlyID09IFNPVVRIRUFTVCBvciBzdGVwRGlyID09IFNPVVRIV0VTVCkgYW5kIDEgb3IgKCAoc3RlcERpciA9PSBOT1JUSCBvciBzdGVwRGlyID09IE5PUlRIV0VTVCBvciBzdGVwRGlyID09IE5PUlRIV0VTVCkgYW5kIC0xIG9yIDApDQoJCXByaW50KCdNeVBvcyBpczogWD0nLi5teVBvcy54Li4nLCBZPScuLm15UG9zLnkuLicsIFo9Jy4ubXlQb3MueikNCgkJcHJpbnQoJ05ldyBQb3MgaXM6IFg9Jy4uKG15UG9zLnggKyBpbmNYKS4uJywgWT0nLi4obXlQb3MueSArIGluY1kpKQ0KCQkNCgkJaWYgKGluY1ggPiAwKSB0aGVuDQoJCQlwcmludCgnU3RlcCBFYXN0JykNCgkJCVNlbGYuU3RlcChFQVNUKQ0KCQllbHNlaWYgKGluY1ggPCAwKSB0aGVuDQoJCQlwcmludCgnU3RlcCBXZXN0JykNCgkJCVNlbGYuU3RlcChXRVNUKQ0KCQllbmQNCgkJaWYgKGluY1kgPiAwKSB0aGVuDQoJCQlwcmludCgnU3RlcCBTb3V0aCcpDQoJCQlTZWxmLlN0ZXAoU09VVEgpDQoJCQl3YWl0KDUwMCkNCgkJZWxzZWlmIChpbmNZIDwgMCkgdGhlbg0KCQkJcHJpbnQoJ1N0ZXAgTm9ydGgnKQ0KCQkJU2VsZi5TdGVwKE5PUlRIKQ0KCQkJd2FpdCg1MDApDQoJCWVuZA0KCQkNCgkJLS1lbmQNCgkJd2FpdCgyMDApDQoJCW15UG9zID0gU2VsZi5Qb3NpdGlvbigpDQoJZW5kDQoJV2Fsa2VyLlN0YXJ0KCkNCmVuZA0KDQpmdW5jdGlvbiBjaGVja0RhbWFnZWRDcnlzdGFsc1Rhc2sobW9kdWxlKQ0KCWlmIGZpeGVkQ3J5c3RhbHMgPCBmaXhlZENyeXN0YWxzR29hbCB0aGVuDQoJCWRhbWFnZWRDcnlzdGFsUG9zID0gY2hlY2tGbG9vcihkYW1hZ2VkQ3J5c3RhbElkLCByYW5nZUNoa1gsIHJhbmdlQ2hrWSkNCgkJaWYgZGFtYWdlZENyeXN0YWxQb3MgdGhlbg0KCQkJVGFyZ2V0aW5nLlN0b3AoKQ0KCQkJTG9vdGVyLlN0b3AoKQ0KCQkJDQoJCQkNCgkJCWxvY2FsIGF0dGVtcHMgPSAwDQoJCQlwcmludCgnemVyb3UnKQ0KCQkJd2hpbGUgTWFwLkdldFRvcFVzZUl0ZW0oZGFtYWdlZENyeXN0YWxQb3MueCwgZGFtYWdlZENyeXN0YWxQb3MueSwgZGFtYWdlZENyeXN0YWxQb3MueikuaWQgPT0gZGFtYWdlZENyeXN0YWxJZCBhbmQgYXR0ZW1wcyA8IG1heEF0dGVtcHMgZG8NCgkJCQltb3ZlVG9Qb3MoZGFtYWdlZENyeXN0YWxQb3MsIHJhbmdlQ2hrWCwgcmFuZ2VDaGtZKQ0KCQkJCVNlbGYuVXNlSXRlbVdpdGhHcm91bmQocmVwYWlyQ3J5c3RhbElkLCBkYW1hZ2VkQ3J5c3RhbFBvcy54LCBkYW1hZ2VkQ3J5c3RhbFBvcy55LCBkYW1hZ2VkQ3J5c3RhbFBvcy56KQ0KCQkJCXByaW50KGF0dGVtcHMpDQoJCQkJYXR0ZW1wcyA9IGF0dGVtcHMrMQ0KCQkJCXByaW50KCd0ZW50YXRpdmEgJy4uYXR0ZW1wcykNCgkJCQl3YWl0KDUwMCkNCgkJCWVuZA0KCQkJZml4ZWRDcnlzdGFscyA9IGZpeGVkQ3J5c3RhbHMgKyAxDQoJCQlwcmludCgnRml4ZWQgY3J5c3RhbHM6ICcuLmZpeGVkQ3J5c3RhbHMpDQoJCQkNCgkJCQ0KCQkJVGFyZ2V0aW5nLlN0YXJ0KCkNCgkJCUxvb3Rlci5TdGFydCgpDQoJCWVuZA0KCWVsc2UNCgkJcHJpbnQoJ01vZHVsZSByZXBhcmkgY3J5c3RhbHMgc3RvcHBlZCcpDQoJCW1vZHVsZTpTdG9wKCkNCgllbmQNCmVuZA0KDQpmdW5jdGlvbiBjaGVja0RlYWRDcnVzaGVyc1Rhc2sobW9kdWxlKQ0KCWlmIGdhdGhlcmVkU3BhcmtzIDwgZ2F0aGVyZWRTcGFya3NHb2FsIHRoZW4NCgkJZGVhZENydXNoZWRQb3MgPSBjaGVja0Zsb29yKGRlYWRDcnVzaGVySWQsIHJhbmdlQ2hrWCwgcmFuZ2VDaGtZKQ0KCQlmcmVzaERlYWRDcnVzaGVkUG9zID0gY2hlY2tGbG9vcihmcmVzaERlYWRDcnVzaGVySWQsIHJhbmdlQ2hrWCwgcmFuZ2VDaGtZKQ0KCQlpZiBkZWFkQ3J1c2hlZFBvcyB0aGVuDQoJCQlUYXJnZXRpbmcuU3RvcCgpDQoJCQlMb290ZXIuU3RvcCgpDQoJCQkNCgkJCQ0KCQkJbG9jYWwgYXR0ZW1wcyA9IDANCgkJCXByaW50KCd6ZXJvdScpDQoJCQl3aGlsZSBNYXAuR2V0VG9wVXNlSXRlbShkZWFkQ3J1c2hlZFBvcy54LCBkZWFkQ3J1c2hlZFBvcy55LCBkZWFkQ3J1c2hlZFBvcy56KS5pZCA9PSBkZWFkQ3J1c2hlcklkIGFuZCBhdHRlbXBzIDwgbWF4QXR0ZW1wcyBkbw0KCQkJCW1vdmVUb1BvcyhkZWFkQ3J1c2hlZFBvcywgcmFuZ2VDaGtYLCByYW5nZUNoa1kpDQoJCQkJU2VsZi5Vc2VJdGVtV2l0aEdyb3VuZChleHRyYWN0aW9uQ3J5c3RhbElkLCBkZWFkQ3J1c2hlZFBvcy54LCBkZWFkQ3J1c2hlZFBvcy55LCBkZWFkQ3J1c2hlZFBvcy56KQ0KCQkJCXByaW50KGF0dGVtcHMpDQoJCQkJYXR0ZW1wcyA9IGF0dGVtcHMrMQ0KCQkJCXByaW50KCd0ZW50YXRpdmEgJy4uYXR0ZW1wcykNCgkJCQl3YWl0KDUwMCkNCgkJCWVuZA0KCQkJZ2F0aGVyZWRTcGFya3MgPSBnYXRoZXJlZFNwYXJrcyArIDENCgkJCXByaW50KCdHYXRoZXJlZCBzcGFya3M6ICcuLmdhdGhlcmVkU3BhcmtzKQ0KCQkJDQoJCQlUYXJnZXRpbmcuU3RhcnQoKQ0KCQkJTG9vdGVyLlN0YXJ0KCkNCgkJZW5kDQoJCWlmIGZyZXNoRGVhZENydXNoZWRQb3MgdGhlbg0KCQkJV2Fsa2VyLlN0b3AoKQ0KCQkJd2FpdCgxNSoxMDAwKQ0KCQkJV2Fsa2VyLlN0YXJ0KCkNCgkJZW5kDQoJZWxzZQ0KCQlwcmludCgnTW9kdWxlIGRlYWQgY3J1c2hlZHMgc3RvcHBlZCcpDQoJCW1vZHVsZTpTdG9wKCkNCgllbmQNCmVuZA0KDQpNb2R1bGUuTmV3KCJjaGVja0RhbWFnZWRDcnlzdGFsc1Rhc2siLCBjaGVja0RhbWFnZWRDcnlzdGFsc1Rhc2ssIGZhbHNlKQ0KTW9kdWxlLk5ldygiY2hlY2tEZWFkQ3J1c2hlcnNUYXNrIiwgY2hlY2tEZWFkQ3J1c2hlcnNUYXNrLCBmYWxzZSkNCg0KaWYgKGZsZ1VzZUNvaW5zKSB0aGVuDQoJTW9kdWxlLlN0YXJ0KCJ1c2VDb2lucyIpDQplbmQNCmlmIChmbGdPcmdhbml6ZVN1cHBsaWVzKSB0aGVuDQoJTW9kdWxlLlN0YXJ0KCJvcmdhbml6ZVN1cHBsaWVzIikNCmVuZA0KaWYgKGZsZ0Ryb3BWaWFscykgdGhlbg0KCU1vZHVsZS5TdGFydCgiZHJvcFZpYWxzIikNCmVuZA0KaWYgKGZsZ0Nhc3RTcGVsbFdoZW5NYW5hRnVsbCkgdGhlbg0KCU1vZHVsZS5TdGFydCgiY2FzdFNwZWxsV2hlbk1hbmFGdWxsIikNCmVuZA==]]></script>
+	</control>
+</panel>
+<panel name="Advertising">
+	<control name="watchSellingWords" value="item, item2"/>
+	<control name="watchSellingEnable" value="0"/>
+	<control name="watchBuyingWords" value="item, item2"/>
+	<control name="watchBuyingEnable" value="0"/>
+	<control name="blockLinksEnable" value="0"/>
+	<control name="reduceSpamEnable" value="0"/>
+</panel>
