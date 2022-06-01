@@ -229,8 +229,9 @@
 		<item text="Enter Teleport(North)" tag="246"/>
 		<item text="DequipRing:" tag="255"/>
 		<item text="EnteredSpawn:" tag="255"/>
-		<item text="Node (33690, 32225, 7)" tag="0"/>
-		<item text="Node (33688, 32209, 7)" tag="0"/>
+		<item text="Node (33690, 32230, 7)" tag="0"/>
+		<item text="Node (33705, 32230, 7)" tag="0"/>
+		<item text="Node (33702, 32215, 7)" tag="0"/>
 		<item text="KeepHunting:" tag="255"/>
 		<item text="Node (33696, 32211, 7)" tag="0"/>
 		<item text="Node (33696, 32196, 7)" tag="0"/>

@@ -211,7 +211,7 @@
 		<item text="RunesNPC:" tag="255"/>
 		<item text="Stand (32790, 31239, 5)" tag="1"/>
 		<item text="Stand (32789, 31239, 4)" tag="1"/>
-		<item text="Stand (32789, 31237, 3)" tag="1"/>
+		<item text="Stand (32790, 31237, 3)" tag="1"/>
 		<item text="AmmoNPC:" tag="255"/>
 		<item text="Self.Cast('utamo tempo san', 100)" tag="254"/>
 		<item text="Stand (32789, 31239, 3)" tag="1"/>
@@ -237,8 +237,9 @@
 		<item text="Enter Teleport(North)" tag="246"/>
 		<item text="DequipRing:" tag="255"/>
 		<item text="EnteredSpawn:" tag="255"/>
-		<item text="Node (33690, 32225, 7)" tag="0"/>
-		<item text="Node (33688, 32209, 7)" tag="0"/>
+		<item text="Node (33690, 32230, 7)" tag="0"/>
+		<item text="Node (33705, 32230, 7)" tag="0"/>
+		<item text="Node (33702, 32215, 7)" tag="0"/>
 		<item text="KeepHunting:" tag="255"/>
 		<item text="Node (33702, 32193, 7)" tag="0"/>
 		<item text="Node (33704, 32211, 7)" tag="0"/>
