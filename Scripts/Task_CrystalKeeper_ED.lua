@@ -102,8 +102,6 @@ function onLabel(label)
 		local p = Self.Position()
 		wait(1000)
 		Self.DropItem(p.x, p.y, p.z, repairCrystalId, 1)
-		wait(1000)
-		Self.DropItem(p.x, p.y, p.z, extractionCrystalId, 1)
 	
 	-- Last onLabel end:
 	end
@@ -230,7 +228,7 @@ function checkDeadCrushersTask(module)
 		end
 		if freshDeadCrushedPos then
 			Walker.Stop()
-			wait(15*1000)
+			wait(20*1000)
 			Walker.Start()
 		end
 	else
