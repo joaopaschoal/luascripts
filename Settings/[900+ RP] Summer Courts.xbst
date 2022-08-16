@@ -222,7 +222,7 @@
 		<item text="Stand (32789, 31247, 7)" tag="1"/>
 		<item text="Reach Depot" tag="253"/>
 		<item text="WithdrawEmeralds:" tag="255"/>
-		<item text="WithdrawEnergyRings:" tag="255"/>
+		<item text="WithdrawMightRings:" tag="255"/>
 		<item text="WithdrawFood:" tag="255"/>
 		<item text="Self.Cast('utamo tempo san', 100)" tag="254"/>
 		<item text="Stand (32786, 31248, 7)" tag="1"/>
